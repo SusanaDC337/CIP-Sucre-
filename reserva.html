@@ -6,6 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agenda — CIP Sucre</title>
 <meta name="description" content="Reserve un espacio o una cita en el CIP Sucre. Elija un horario libre y reciba confirmación por correo.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/img/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 <!-- Fuentes externas: Montserrat para títulos, Open Sans para cuerpo, Inter y Baloo 2 para el formulario -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,14 +25,6 @@
 </head>
 <body>
 
-<!-- Strip superior con branding institucional -->
-<div class="top-strip">
-  <div class="wrap">
-    <img src="assets/img/oficina-lockup.png" alt="Gobernación de Sucre — Oficina de Innovación, Tecnología y Competitividad">
-    <span class="tag">Portal institucional del Centro de Innovación y Productividad</span>
-  </div>
-</div>
-
 <header class="main-nav">
   <div class="wrap nav-row">
     <a href="index.html" class="brand">
@@ -40,9 +36,9 @@
       <a href="index.html#quienes-somos">Quiénes somos</a>
       <a href="index.html#servicios">Servicios</a>
       <a href="index.html#espacios">Espacios</a>
-      <a href="reserva.html" class="is-active" aria-current="page">Reserva</a>
       <a href="index.html#como-funciona">Cómo funciona</a>
       <a href="index.html#contacto">Contacto</a>
+      <a href="reserva.html" class="is-active" aria-current="page">Reserva</a>
     </nav>
     <a href="index.html#banco-empresas" class="nav-cta">Banco de Empresas</a>
   </div>
@@ -261,6 +257,10 @@
 <!-- FOOTER / CONTACTO -->
 <footer id="contacto">
   <div class="wrap">
+    <div class="footer-institucional">
+      <img src="assets/img/oficina-lockup-2.png" alt="Gobernación de Sucre — Oficina de Innovación, Tecnología y Competitividad">
+      <span>Portal institucional del Centro de Innovación y Productividad</span>
+    </div>
     <div class="footer-grid">
       <div>
         <h4>CIP Sucre</h4>
@@ -306,6 +306,8 @@
 </div>
 
 <script src="config.js"></script>
+<!-- Override de desarrollo local: no existe en producción -->
+<script src="config.local.js"></script>
 <script>
   (function () {
     var toggle = document.querySelector(".nav-toggle");
@@ -373,7 +375,12 @@
       if (!fechaEl.value) fechaEl.value = fmt(hoy);
     })();
 
-    const RESERVA_ENDPOINT = (window.CIP_CONFIG && window.CIP_CONFIG.RESERVA_ENDPOINT) || '';
+    // Modo dual: si config.local.js define un endpoint directo (solo desarrollo
+    // local) se usa ese; si no, se pasa por el proxy /api, que guarda la firma
+    // en el servidor y nunca la expone al navegador.
+    const API_BASE = ((window.CIP_CONFIG && window.CIP_CONFIG.API_BASE) || '').replace(/\/+$/, '');
+    const RESERVA_ENDPOINT = ((window.CIP_CONFIG && window.CIP_CONFIG.RESERVA_ENDPOINT) || '')
+      || (API_BASE ? API_BASE + '/reserva' : '');
 
     form.addEventListener('submit', function(e) {
       e.preventDefault();
@@ -387,7 +394,7 @@
       btnEnviar.textContent = 'Enviando...';
 
       if (RESERVA_ENDPOINT === '') {
-        mostrarError('Falta configurar RESERVA_ENDPOINT con la URL del flujo de reservas.');
+        mostrarError('El servicio de reservas no está configurado. Contacta al administrador del sitio.');
         return;
       }
 
@@ -484,7 +491,11 @@
     const cerrarEl = document.getElementById('mini-cerrar');
     const grid = document.querySelector('.rooms-grid');
     const estadoEl = document.getElementById('estado-datos');
-    const DATOS_ENDPOINT = (window.CIP_CONFIG && window.CIP_CONFIG.DATOS_ENDPOINT) || '';
+    // Modo dual: endpoint directo desde config.local.js (desarrollo local) o
+    // proxy /api (producción, con la firma guardada en el servidor).
+    const API_BASE = ((window.CIP_CONFIG && window.CIP_CONFIG.API_BASE) || '').replace(/\/+$/, '');
+    const DATOS_ENDPOINT = ((window.CIP_CONFIG && window.CIP_CONFIG.DATOS_ENDPOINT) || '')
+      || (API_BASE ? API_BASE + '/disponibilidad' : '');
     let pinned = false;
     let hoveredCard = null;
     let currentRoom = null;
@@ -657,7 +668,7 @@
     }
     function estadoUltimaActualizacion() {
       if (DATOS_ENDPOINT === '') {
-        pintarEstadoDatos('vencido', 'Sin fuente de datos configurada');
+        pintarEstadoDatos('vencido', 'Servicio de disponibilidad no configurado');
         return;
       }
       if (!ultimaCargaOk) {
@@ -854,5 +865,46 @@
   })();
 </script>
 
+<script>
+  /* Decodificación binaria del texto de entrada */
+  (function () {
+    var el = document.querySelector('.hero .lead');
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var texto = el.textContent;
+    var spans = [];
+    el.textContent = '';
+    for (var i = 0; i < texto.length; i++) {
+      var s = document.createElement('span');
+      s.textContent = texto[i];
+      spans.push(s);
+      el.appendChild(s);
+    }
+
+    var inicio = null, ultimo = 0, DURACION = 1150;
+
+    function frame(now) {
+      if (inicio === null) inicio = now;
+      var p = Math.min(1, (now - inicio) / DURACION);
+
+      if (now - ultimo > 45 || p === 1) {
+        ultimo = now;
+        var revelados = Math.floor(p * spans.length);
+        for (var i = 0; i < spans.length; i++) {
+          var c = texto[i];
+          if (c === ' ') continue;
+          if (i < revelados) { spans[i].textContent = c; spans[i].className = ''; }
+          else { spans[i].textContent = Math.random() < 0.5 ? '0' : '1'; spans[i].className = 'bin'; }
+        }
+      }
+
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = texto;
+    }
+
+    setTimeout(function () { requestAnimationFrame(frame); }, 120);
+  })();
+</script>
 </body>
 </html>

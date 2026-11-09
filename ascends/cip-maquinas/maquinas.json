@@ -1,0 +1,415 @@
+{
+  "laboratorios": {
+    "laboratorio-prototipado-digital": "Laboratorio de prototipado digital",
+    "laboratorio-union-y-corte": "Laboratorio de unión y corte"
+  },
+  "maquinas": [
+    {
+      "id": "impresora-3d-tronxy-veho-600",
+      "laboratorio": "laboratorio-prototipado-digital",
+      "nombre": "Impresora 3D industrial Tronxy Veho 600",
+      "subtitulo": "Impresión 3D de gran formato",
+      "caracteristicas": [
+        "Volumen de impresión masivo de 600 × 600 × 600 mm, ideal para piezas grandes, prototipos industriales o piezas completas de cosplay sin dividirlas.",
+        "Estructura CoreXY: marco cúbico de alta estabilidad con guías lineales metálicas de precisión para imprimir rápido manteniendo la calidad."
+      ],
+      "trabajos_que_puedes_realizar": "Permite fabricar piezas de gran formato de una sola vez —como armaduras de cosplay, prototipos automotrices, maquetas y mobiliario— gracias a su volumen de 60 × 60 × 60 cm, evitando cortar y pegar los modelos.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-prototipado-digital/impresora-3d-tronxy-veho-600__maquina.png",
+          "ancho": 1094,
+          "alto": 733,
+          "alt": "Impresora 3D Tronxy Veho 600 con estructura cúbica negra y pantalla táctil, imprimiendo un castillo azul; alrededor hay piezas impresas: casco rojo de Iron Man, jarrón negro en espiral, figura amarilla, barco, engranajes, jarrón blanco calado, organizador gris, maceta, soporte de celular y un león low-poly de colores."
+        }
+      ],
+      "nota_revision": "El título dice \"Veho 600\" y el texto \"Veho 600 Pro\". Confirmar el nombre correcto."
+    },
+    {
+      "id": "fresadora-cnc-wegstr",
+      "laboratorio": "laboratorio-prototipado-digital",
+      "nombre": "Fresadora CNC de escritorio Wegstr",
+      "subtitulo": "Fresado y grabado de precisión",
+      "caracteristicas": [
+        "Nivelación automática (Auto Level): sonda integrada que mide microimperfecciones e inclinación del material; el software compensa la altura en tiempo real para una profundidad de grabado uniforme.",
+        "Estructura rígida y compacta, con materiales compuestos estables que absorben las vibraciones del motor para lograr acabados limpios y cortes muy finos."
+      ],
+      "trabajos_que_puedes_realizar": "Fabricación de prototipos de alta fidelidad y piezas mecánicas a pequeña escala: fresado y perforado de circuitos impresos (PCB) para electrónica; grabado de moldes y ceras para joyería tridimensional; paneles frontales, carátulas y cajas plásticas para proyectos tecnológicos; y tallado o personalización de piezas decorativas en madera, aluminio, acrílico y metales blandos.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-prototipado-digital/fresadora-cnc-wegstr__maquina.png",
+          "ancho": 712,
+          "alto": 632,
+          "alt": "Fresadora CNC de escritorio Wegstr, blanca con panel negro, husillo rojo, lámpara flexible, ejes X/Y y base negra con sonda de nivelación automática."
+        },
+        {
+          "tipo": "trabajos",
+          "archivo": "imagenes/laboratorio-prototipado-digital/fresadora-cnc-wegstr__trabajos.png",
+          "ancho": 1151,
+          "alto": 384,
+          "alt": "Muestras fresadas: placas de circuito impreso (PCB), paneles frontales, moldes azules para joyería con un anillo, piezas mecánicas de aluminio, cajas plásticas y tallados en madera (árbol, león, logo CNC, \"TU LOGO\")."
+        }
+      ]
+    },
+    {
+      "id": "impresora-gran-formato-hp-designjet-t850",
+      "laboratorio": "laboratorio-prototipado-digital",
+      "nombre": "Impresora de gran formato HP DesignJet T850",
+      "subtitulo": "Planos, mapas, renders y pósters hasta 36 pulgadas (91 cm)",
+      "caracteristicas": [
+        "Imprime en bobinas de papel continuo de gran formato (hasta 36 pulgadas, tamaño A0).",
+        "También imprime en hojas sueltas (A3 y A4) con su bandeja de alimentación integrada."
+      ],
+      "trabajos_que_puedes_realizar": "Impresión de planos técnicos (CAD), mapas, renders, señalizaciones y pósters de alta precisión, de forma automatizada.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-prototipado-digital/impresora-gran-formato-hp-designjet-t850__maquina.png",
+          "ancho": 899,
+          "alto": 560,
+          "alt": "Plotter HP DesignJet T850 negro sobre pedestal con ruedas, imprimiendo un plano arquitectónico con zonas amarilla, azul y roja."
+        },
+        {
+          "tipo": "extra-planos",
+          "archivo": "imagenes/laboratorio-prototipado-digital/impresora-gran-formato-hp-designjet-t850__extra-planos.png",
+          "ancho": 1176,
+          "alto": 766,
+          "alt": "Rollo de papel con planos arquitectónicos de una vivienda."
+        },
+        {
+          "tipo": "extra-fotos",
+          "archivo": "imagenes/laboratorio-prototipado-digital/impresora-gran-formato-hp-designjet-t850__extra-fotos.png",
+          "ancho": 716,
+          "alto": 484,
+          "alt": "Fotografías impresas apiladas: una montaña con cielo, una iglesia amarilla con palmeras y un guacamayo rojo."
+        }
+      ],
+      "nota_revision": "El PDF dice \"36 cm hasta máximo de 90 cm (36 pulgadas)\": 36 pulgadas son unos 91 cm. Corregido en el subtítulo."
+    },
+    {
+      "id": "plotter-sublimacion-epson-surecolor-f6470",
+      "laboratorio": "laboratorio-prototipado-digital",
+      "nombre": "Epson SureColor F6470",
+      "subtitulo": "Plotter de sublimación (111,7 cm)",
+      "caracteristicas": [
+        "Ancho de impresión: hasta 44 pulgadas (111,7 cm).",
+        "Velocidad: hasta 76,1 m²/h.",
+        "Cabezal PrecisionCore MicroTFP de 1,33 pulgadas.",
+        "Resolución máxima: 1200 × 600 ppp.",
+        "Tintas: 4 colores (CMYK) UltraChrome DS.",
+        "Dimensiones: 160,8 × 91,6 × 112,8 cm; peso aproximado 133 (unidad por confirmar)."
+      ],
+      "trabajos_que_puedes_realizar": "Estampar productos textiles de poliéster y artículos rígidos tratados con polímero: indumentaria deportiva y de moda, decoración del hogar (cojines, cortinas, manteles), publicidad exterior (banderas y banners de tela) y productos promocionales y de fotografía de alta definición como tazas, mousepads y paneles de aluminio.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-prototipado-digital/plotter-sublimacion-epson-surecolor-f6470__maquina.png",
+          "ancho": 931,
+          "alto": 631,
+          "alt": "Plotter de sublimación Epson SureColor F6470 gris, imprimiendo una tela con estampado floral de colores sobre fondo azul oscuro."
+        },
+        {
+          "tipo": "trabajos",
+          "archivo": "imagenes/laboratorio-prototipado-digital/plotter-sublimacion-epson-surecolor-f6470__trabajos.png",
+          "ancho": 533,
+          "alto": 343,
+          "alt": "Productos sublimados: camiseta con guacamayo, cojín con perro, gorra, tazas, termo, mousepad, funda de celular, llaveros, libreta y fotos familiares y de playa."
+        }
+      ],
+      "nota_revision": "El peso queda cortado en \"133\" sin unidad (¿kg?). Confirmar."
+    },
+    {
+      "id": "plotter-corte-vinilo",
+      "laboratorio": "laboratorio-prototipado-digital",
+      "nombre": "Plotter de corte de vinilo",
+      "subtitulo": "Vinyl cutter · área máxima de 72 cm",
+      "caracteristicas": [
+        "Corte de contornos (lector óptico / mira láser): puntero láser que trabaja con software de diseño (AnyCut, SignMaster) para calibrar marcas de registro y recortar con precisión stickers o etiquetas ya impresas.",
+        "Rodillos de presión ajustables (pinch rollers): sujetan el material contra el eje inferior texturizado y evitan que las láminas se deslicen."
+      ],
+      "trabajos_que_puedes_realizar": "Personalización textil con nombres, números y logotipos en vinilo textil para camisetas o gorras; rotulación publicitaria y comercial (calcomanías vehiculares, decoración de vitrinas y avisos en vinilo adhesivo); y producción de etiquetas o stickers troquelados.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-prototipado-digital/plotter-corte-vinilo__maquina.png",
+          "ancho": 1109,
+          "alto": 650,
+          "alt": "Plotter de corte de vinilo con carcasa morada y panel de control, sobre soporte negro con bandeja recolectora."
+        },
+        {
+          "tipo": "detalle-cabezal",
+          "archivo": "imagenes/laboratorio-prototipado-digital/plotter-corte-vinilo__detalle-cabezal.png",
+          "ancho": 381,
+          "alto": 381,
+          "alt": "Primer plano circular del cabezal de corte morado con cuchilla cortando un diseño morado sobre vinilo blanco."
+        },
+        {
+          "tipo": "rollos-vinilo",
+          "archivo": "imagenes/laboratorio-prototipado-digital/plotter-corte-vinilo__rollos-vinilo.png",
+          "ancho": 559,
+          "alto": 334,
+          "alt": "Rollos de vinilo de colores: blanco, negro, rojo, naranja, amarillo, verde, azul, rosa, morado, dorado y plateado."
+        }
+      ]
+    },
+    {
+      "id": "impresora-tampografica-zonesun",
+      "laboratorio": "laboratorio-prototipado-digital",
+      "nombre": "Impresora tampográfica ZONESUN ZS-SYM175 / SYM-175L",
+      "subtitulo": "Marcado sobre superficies curvas e irregulares",
+      "caracteristicas": [
+        "Tampón de silicona flexible que se adapta a superficies irregulares, curvas, cóncavas o convexas.",
+        "Sistema de tintero abierto con raspador (scraper) que limpia la placa de acero y deja tinta solo en el bajorrelieve del diseño."
+      ],
+      "trabajos_que_puedes_realizar": "Personalización de objetos pequeños con superficies curvas o irregulares: fechado y loteado (fechas de vencimiento o códigos en envases, frascos y tapas); artículos promocionales como bolígrafos, encendedores, llaveros y memorias USB con logotipos; y marcación técnica de componentes electrónicos y juguetes sobre plástico, metal, vidrio o madera.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-prototipado-digital/impresora-tampografica-zonesun__maquina.png",
+          "ancho": 829,
+          "alto": 735,
+          "alt": "Impresora tampográfica roja con brazo mecánico, bandeja de tinta y panel de botones."
+        },
+        {
+          "tipo": "trabajos",
+          "archivo": "imagenes/laboratorio-prototipado-digital/impresora-tampografica-zonesun__trabajos.png",
+          "ancho": 1534,
+          "alto": 1021,
+          "alt": "Collage de productos personalizados con tampografía (bolígrafos, encendedores, manillas de silicona, tazas, llaveros, posavasos) junto a la máquina."
+        }
+      ],
+      "nota_revision": "La imagen \"trabajos\" es un collage que incluye la máquina al centro."
+    },
+    {
+      "id": "laser-130x250",
+      "laboratorio": "laboratorio-union-y-corte",
+      "nombre": "Máquina láser de corte y grabado 130 × 250 cm",
+      "subtitulo": "Corte y grabado láser de gran formato",
+      "caracteristicas": [
+        "Área de trabajo de 130 × 250 cm.",
+        "Corte y grabado en madera, acrílico, MDF, cuero, textiles, plástico y cartón."
+      ],
+      "trabajos_que_puedes_realizar": "Cortes y grabados de alta precisión en acrílico, MDF, madera, cartón, cuero, tela y otros: letreros, letras en 3D, señalización, llaveros, placas, cajas, organizadores, portavasos, invitaciones, decoración, trofeos, reconocimientos, piezas personalizadas, exhibidores, maquetas y elementos publicitarios.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-union-y-corte/laser-130x250__maquina.png",
+          "ancho": 1147,
+          "alto": 627,
+          "alt": "Máquina láser CO2 de gran formato con carcasa azul y blanca, fuelles negros, ductos azules de extracción y enfriador; la cama muestra una lámina de MDF."
+        },
+        {
+          "tipo": "trabajos",
+          "archivo": "imagenes/laboratorio-union-y-corte/laser-130x250__trabajos.png",
+          "ancho": 1102,
+          "alto": 436,
+          "alt": "Piezas cortadas y grabadas: letras 3D doradas, llaveros metálicos y de madera, billetera de cuero grabada, placas \"CUARTO DE ASEO\" y \"SALA DE ESPERA\", posavasos y marcos calados con hojas."
+        }
+      ],
+      "nota_revision": "Es la única máquina sin lista de características en el PDF; solo tiene área y materiales."
+    },
+    {
+      "id": "laser-akj6040",
+      "laboratorio": "laboratorio-union-y-corte",
+      "nombre": "Láser AKJ6040 (AccTek)",
+      "subtitulo": "Corte y grabado CO2 · 60 × 40 cm",
+      "caracteristicas": [
+        "Área de trabajo de 60 × 40 cm.",
+        "Cabina cerrada que protege del haz láser y contiene el humo.",
+        "Controlador RuiDa con pantalla y paro de emergencia.",
+        "Enfriador de agua CW-3200 para el tubo láser.",
+        "Precisión de posicionamiento de 0,01 mm."
+      ],
+      "trabajos_que_puedes_realizar": "Cortes y grabados de alta precisión en madera, MDF, acrílico, cartón, cuero, tela y caucho, y grabado sobre vidrio y piedra: llaveros, medallas, sellos, placas, etiquetas, invitaciones, empaques, artesanías y piezas personalizadas.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-union-y-corte/laser-akj6040__maquina.png",
+          "ancho": 1119,
+          "alto": 795,
+          "alt": "Láser CO2 AccTek AKJ6040 blanco y morado con cabina cerrada, panel de control, ruedas y enfriador de agua CW-3200 a un lado."
+        },
+        {
+          "tipo": "trabajos",
+          "archivo": "imagenes/laboratorio-union-y-corte/laser-akj6040__trabajos.png",
+          "ancho": 1322,
+          "alto": 556,
+          "alt": "Piezas grabadas: topper dorado \"Feliz Cumpleaños\", copo de nieve de madera, aretes, tarjeta de presentación \"TU MARCA\", bolígrafo con nombre y posavasos \"Mamá\"."
+        }
+      ]
+    },
+    {
+      "id": "laser-akj1390",
+      "laboratorio": "laboratorio-union-y-corte",
+      "nombre": "Láser AKJ1390 (AccTek)",
+      "subtitulo": "Corte y grabado CO2 · 130 × 90 cm",
+      "caracteristicas": [
+        "Área de trabajo de 130 × 90 cm.",
+        "Ideal para láminas grandes y producción en serie.",
+        "Cabina cerrada con tapa amplia y paro de emergencia.",
+        "Controlador RuiDa: trabaja sin computador.",
+        "Enfriador de agua CW-5200 para jornadas largas."
+      ],
+      "trabajos_que_puedes_realizar": "Corte y grabado de láminas grandes de MDF, madera, acrílico, cartón, cuero y tela: letreros, avisos, señalización, letras en 3D, cajas, maquetas, paneles decorativos, patrones de confección y piezas publicitarias en serie.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-union-y-corte/laser-akj1390__maquina.png",
+          "ancho": 1292,
+          "alto": 776,
+          "alt": "Láser CO2 AccTek AKJ1390 blanco y morado, con tapa amplia, panel de control y enfriador de agua CW-5200."
+        },
+        {
+          "tipo": "trabajos",
+          "archivo": "imagenes/laboratorio-union-y-corte/laser-akj1390__trabajos.png",
+          "ancho": 1355,
+          "alto": 560,
+          "alt": "Piezas cortadas: panel de MDF con huecos hexagonales, casa de madera, letras 3D \"HOLA\", placa acrílica \"ABIERTO\" y tabla de madera con grabado circular."
+        }
+      ]
+    },
+    {
+      "id": "router-cnc-6090",
+      "laboratorio": "laboratorio-union-y-corte",
+      "nombre": "Router CNC 6090",
+      "subtitulo": "Grabado y fresado automatizado",
+      "caracteristicas": [
+        "Ideal para carpintería, publicidad y prototipos.",
+        "Corta, perfora y graba relieves en 2D y 3D.",
+        "Materiales: madera, MDF, acrílico, plástico, PVC y metales blandos (aluminio o latón)."
+      ],
+      "trabajos_que_puedes_realizar": "Trabajos de corte, grabado y relieve en madera, MDF, acrílico, PVC y otros materiales: letreros, logos, cuadros decorativos, relojes, portarretratos, cajas, organizadores, señalización, llaveros, posavasos, tablas de cocina, porta celulares y elementos personalizados.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-union-y-corte/router-cnc-6090__maquina.png",
+          "ancho": 719,
+          "alto": 716,
+          "alt": "Router CNC 6090 con cabina azul y blanca, puertas con ventanas y husillo visible sobre la mesa de trabajo."
+        },
+        {
+          "tipo": "trabajos",
+          "archivo": "imagenes/laboratorio-union-y-corte/router-cnc-6090__trabajos.png",
+          "ancho": 1139,
+          "alto": 380,
+          "alt": "Colección de trabajos en madera: relojes, mandalas, león, letreros \"Familia\", \"Bienvenidos\", \"Harley Davidson\", \"Coffee\", paneles calados, organizadores, posavasos, soporte de celular, tabla de cocina y placa acrílica."
+        }
+      ],
+      "nota_revision": "En el PDF dice \"TRBAJOS\" (falta la A). Corregido."
+    },
+    {
+      "id": "sierra-mesa-dewalt-dwe7470",
+      "laboratorio": "laboratorio-union-y-corte",
+      "nombre": "Sierra de mesa portátil DEWALT DWE7470",
+      "subtitulo": "Cortes rectos precisos en madera y tableros",
+      "caracteristicas": [
+        "Guía de corte autoalineable: el riel de aluminio se fija paralelo al disco para cortes rectos exactos.",
+        "Guarda transparente: protector acrílico móvil que cubre los dientes del disco y protege de astillas sin perder visibilidad.",
+        "Mesa de fundición de aluminio: superficie nivelada, lisa y resistente al desgaste para deslizar las piezas con suavidad."
+      ],
+      "trabajos_que_puedes_realizar": "Corte recto y preciso de tableros y listones de madera y MDF: dimensionado de láminas, cortes a lo largo y a lo ancho, y fabricación de muebles, estantes, cajas y marcos, con piezas idénticas gracias a la guía de corte.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-union-y-corte/sierra-mesa-dewalt-dwe7470__maquina.png",
+          "ancho": 787,
+          "alto": 499,
+          "alt": "Sierra de mesa portátil DEWALT amarilla y negra con mesa gris, guía de corte y protector transparente sobre el disco."
+        },
+        {
+          "tipo": "trabajos",
+          "archivo": "imagenes/laboratorio-union-y-corte/sierra-mesa-dewalt-dwe7470__trabajos.png",
+          "ancho": 612,
+          "alto": 741,
+          "alt": "Tableros, listones, cortes a inglete en esquinas, estante abierto y cajón de madera."
+        }
+      ],
+      "nota_revision": "PROPUESTA MÍA: el PDF repetía aquí el texto de la fresadora Wegstr (PCBs, joyería). Revisar y ajustar."
+    },
+    {
+      "id": "sierra-ingleteadora-stanley-sm16",
+      "laboratorio": "laboratorio-union-y-corte",
+      "nombre": "Sierra ingleteadora compuesta Stanley SM16",
+      "subtitulo": "Cortes a inglete, biselados y compuestos",
+      "caracteristicas": [
+        "Luz LED con línea de sombra: proyecta la sombra del disco sobre el material como guía de corte sin calibración.",
+        "Tope para cortes repetitivos: permite fijar una medida para cortar varios listones con la misma longitud.",
+        "Base maquinada en aluminio: robusta, nivelada y ligera, estable al cortar y fácil de transportar."
+      ],
+      "trabajos_que_puedes_realizar": "Tronzado y uniones angulares precisas: marcos y molduras con cortes a inglete de 45°; muebles y uniones estructurales con cortes biselados y compuestos; dimensionado rápido de listones, zócalos y perfiles de madera, plástico o aluminio blando; y producción en serie de piezas idénticas.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-union-y-corte/sierra-ingleteadora-stanley-sm16__maquina.png",
+          "ancho": 619,
+          "alto": 636,
+          "alt": "Sierra ingleteadora compuesta Stanley amarilla y plateada, con disco, base graduada y tope lateral."
+        },
+        {
+          "tipo": "trabajos",
+          "archivo": "imagenes/laboratorio-union-y-corte/sierra-ingleteadora-stanley-sm16__trabajos.png",
+          "ancho": 518,
+          "alto": 534,
+          "alt": "Marcos, molduras, zócalos, listones y perfiles de madera, plástico y aluminio cortados a inglete y en serie."
+        }
+      ]
+    },
+    {
+      "id": "esmeril-banco-bauker",
+      "laboratorio": "laboratorio-union-y-corte",
+      "nombre": "Esmeril de banco Bauker",
+      "subtitulo": "Afilado y pulido de piezas metálicas",
+      "caracteristicas": [
+        "Iluminación integrada: lámpara de cuello de cisne flexible para dirigir la luz al área de trabajo.",
+        "Pantallas de protección: dos deflectores de acrílico ajustables contra chispas y partículas.",
+        "Soportes de trabajo regulables frente a cada disco para apoyar herramientas o piezas con firmeza."
+      ],
+      "trabajos_que_puedes_realizar": "Acondicionamiento y mantenimiento de piezas metálicas y herramientas de corte: afilado de brocas, formones, cinceles, tijeras y cuchillas de cepillos; desbaste de excedentes de soldadura o redondeo de bordes filosos; limpieza de óxido o pintura vieja con cepillo de alambre circular; y rectificado de piezas pequeñas.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-union-y-corte/esmeril-banco-bauker__maquina.png",
+          "ancho": 651,
+          "alto": 466,
+          "alt": "Esmeril de banco Bauker verde con dos discos, pantallas protectoras transparentes y lámpara de cuello de cisne."
+        },
+        {
+          "tipo": "trabajos",
+          "archivo": "imagenes/laboratorio-union-y-corte/esmeril-banco-bauker__trabajos.png",
+          "ancho": 487,
+          "alto": 716,
+          "alt": "Antes y después de herramientas restauradas: brocas, formones, tijeras, ángulo metálico, tornillo y tuerca, engranajes y cuchilla de cepillo, de oxidados a pulidos."
+        }
+      ]
+    },
+    {
+      "id": "taladro-columna-discover",
+      "laboratorio": "laboratorio-union-y-corte",
+      "nombre": "Taladro de columna de banco DISCOVER",
+      "subtitulo": "Perforación exacta y repetitiva",
+      "caracteristicas": [
+        "Mesa de trabajo ajustable con cremallera: sube, baja, rota 360° e inclina de 0° a 45° para perforaciones angulares.",
+        "Ranuras de fijación para anclar una prensa plana y evitar que el material gire con la broca.",
+        "Manivela de avance de tres brazos con empuñaduras ergonómicas para bajar el mandril de forma suave y controlada."
+      ],
+      "trabajos_que_puedes_realizar": "Perforación repetitiva y exacta: metales ferrosos y chapas sin que la broca se desvíe; perforaciones avellanadas y ciegas en madera con profundidad controlada por escala graduada; plásticos y acrílicos técnicos sin que se agrieten; y agujeros en ángulos específicos con la mesa inclinable.",
+      "imagenes": [
+        {
+          "tipo": "maquina",
+          "archivo": "imagenes/laboratorio-union-y-corte/taladro-columna-discover__maquina.png",
+          "ancho": 371,
+          "alto": 817,
+          "alt": "Taladro de columna de banco DISCOVER azul con mandril, manivela de tres brazos y mesa ajustable."
+        },
+        {
+          "tipo": "trabajos",
+          "archivo": "imagenes/laboratorio-union-y-corte/taladro-columna-discover__trabajos.png",
+          "ancho": 502,
+          "alto": 739,
+          "alt": "Perforaciones en metal, madera, acrílico y plástico, con brocas y avellanadores."
+        }
+      ]
+    }
+  ]
+}

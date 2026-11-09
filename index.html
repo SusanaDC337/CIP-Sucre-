@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CIP Sucre — Centro de Innovación y Productividad</title>
 <meta name="description" content="El CIP Sucre, de la Oficina de Innovación, Tecnología y Competitividad de la Gobernación de Sucre, acompaña a empresas y emprendedores en procesos de innovación, productividad y competitividad.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/img/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cip-navy:#373E72;
+    --cip-navy:#C25A12;
     --cip-magenta:#B4298A;
     --cip-green:#2BBE2B;
     --cip-orange:#EE8936;
@@ -26,7 +30,7 @@
     --muted:var(--gob-gris);
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;scrollbar-gutter:stable;}
   body{
     margin:0;
     font-family:'Open Sans', sans-serif;
@@ -43,6 +47,204 @@
   a{color:inherit;text-decoration:none;}
   img{max-width:100%;display:block;}
   .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  /* Aparición de la barra: no existe y sube con una onda */
+  html.nav-oculta header.main-nav{
+    height:0;
+    overflow:hidden;
+    border-bottom:0;
+  }
+  .nav-ola{animation:navOla .45s cubic-bezier(.2,.8,.3,1) both;}
+  @keyframes navOla{
+    from{opacity:0;transform:translateY(-12px);}
+    to{opacity:1;transform:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html.nav-oculta header.main-nav{height:auto;border-bottom:1px solid var(--gob-gris-claro);}
+    .nav-ola{animation:none;}
+  }
+
+  /* Botón flotante de correo */
+  .fab-correo{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:90;
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background:var(--cip-navy);
+    color:#fff;
+    display:grid;
+    place-items:center;
+    text-decoration:none;
+    box-shadow:0 12px 26px rgba(0,0,0,.22);
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .fab-correo:hover{
+    transform:translateY(-3px);
+    box-shadow:0 16px 30px rgba(0,0,0,.28);
+    background:#9E470D;
+  }
+  .fab-correo:focus-visible{outline:3px solid var(--cip-orange);outline-offset:3px;}
+  .fab-correo svg{width:26px;height:26px;display:block;}
+
+  @media (max-width:620px){
+    .fab-correo{right:16px;bottom:16px;width:52px;height:52px;}
+  }
+
+  /* Aparición por scroll: paneles que ruedan como traga monedas */
+  [data-anim]{
+    opacity:0;
+    transform:translateY(40px) rotateX(-16deg) scale(.97);
+    transform-origin:top center;
+    transition:opacity .55s ease, transform .6s cubic-bezier(.2,.75,.3,1);
+  }
+  [data-anim].desde-arriba{
+    transform:translateY(-40px) rotateX(16deg) scale(.97);
+    transform-origin:bottom center;
+  }
+  [data-anim].vista{
+    opacity:1;
+    transform:none;
+  }
+  section{perspective:1100px;}
+  @media (prefers-reduced-motion: reduce){
+    [data-anim]{opacity:1;transform:none;transition:none;}
+  }
+
+  /* Aparición del hero después de la intro (estilo decodificación binaria) */
+  .hero.animando .eyebrow{animation:heroIn .5s ease .05s both;}
+  .hero.animando h1{animation:heroFade .4s ease both;}
+  .hero.animando p.lead{animation:heroIn .55s ease .45s both;}
+  .hero.animando .hero-ctas{animation:heroIn .55s ease .6s both;}
+  .hero.animando .hero-badges{animation:heroIn .55s ease .75s both;}
+  .hero h1 .bin{color:rgba(255,255,255,.34);}
+  @keyframes heroIn{
+    from{opacity:0;transform:translateY(16px);}
+    to{opacity:1;transform:none;}
+  }
+  @keyframes heroFade{
+    from{opacity:0;}
+    to{opacity:1;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero.animando .eyebrow,
+    .hero.animando h1,
+    .hero.animando p.lead,
+    .hero.animando .hero-ctas,
+    .hero.animando .hero-badges{animation:none;}
+  }
+
+  /* Intro de entrada: negro -> bombillo tenue -> parpadeo -> encendido */
+  .intro{
+    position:fixed;
+    inset:0;
+    z-index:400;
+    background:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    transition:opacity .55s ease;
+  }
+  .intro.sale{opacity:0;}
+  body.intro-activo{overflow:hidden;}
+
+  .intro-brillo{
+    position:absolute;
+    width:520px;
+    height:520px;
+    border-radius:50%;
+    background:rgba(255,196,120,.16);
+    filter:blur(150px);
+    opacity:0;
+    transform:scale(1);
+    transition:opacity .9s ease, transform 1s ease;
+  }
+  .intro.enciende .intro-brillo{opacity:.85;transform:scale(1.9);}
+
+  .intro-logo{
+    position:relative;
+    width:min(180px,34vw);
+    opacity:0;
+    transform:scale(.92);
+    filter:brightness(.85) saturate(.9);
+    transition:opacity .7s ease, transform .7s ease, filter .35s ease;
+  }
+  .intro.visible .intro-logo{opacity:.55;transform:scale(1);}
+  .intro.parpadea .intro-logo{animation:intro-parpadeo .22s steps(2,end) 3;}
+  .intro.sacude .intro-logo{animation:intro-sacudida .4s ease-in-out;}
+  .intro.enciende .intro-logo{
+    opacity:1;
+    filter:brightness(1.35) drop-shadow(0 0 26px rgba(255,214,150,.85));
+  }
+
+  /* la luz crece desde el bombillo, no aparece de golpe */
+  .intro-flash{
+    position:absolute;
+    inset:0;
+    background:#fff;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 1.15s cubic-bezier(.4,0,.6,1);
+  }
+  .intro.inunda .intro-flash{opacity:1;}
+
+  /* corona de bolitas luminosas sobre el bombillo */
+  .intro-corona{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:0;
+    height:0;
+    pointer-events:none;
+  }
+  .intro-corona i{
+    position:absolute;
+    top:0;
+    left:0;
+    width:8px;
+    height:8px;
+    margin:-4px 0 0 -4px;
+    border-radius:50%;
+    background:#fff6e2;
+    box-shadow:0 0 14px 3px rgba(255,210,140,.8);
+    opacity:0;
+    transform:rotate(var(--a)) translateY(-172px) scale(.25);
+    transition:opacity .34s ease, transform .6s cubic-bezier(.22,.9,.3,1.06);
+    transition-delay:calc(var(--i) * 55ms);
+  }
+  .intro.enciende .intro-corona i{
+    opacity:1;
+    transform:rotate(var(--a)) translateY(-122px) scale(1);
+  }
+
+  @keyframes intro-parpadeo{
+    0%,100%{opacity:.55;}
+    50%{opacity:.08;}
+  }
+  @keyframes intro-sacudida{
+    0%,100%{transform:translateX(0) rotate(0);}
+    15%{transform:translateX(-5px) rotate(-2deg);}
+    35%{transform:translateX(5px) rotate(2deg);}
+    55%{transform:translateX(-4px) rotate(-1.4deg);}
+    75%{transform:translateX(3px) rotate(1deg);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .intro{display:none;}
+  }
+
+  /* Fondo animado de nodos */
+  #bg-nodes{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+    opacity:1;
+  }
+  header.main-nav, section, footer{position:relative;z-index:1;}
   section{padding:88px 0;}
   .eyebrow{
     font-family:'Montserrat',sans-serif;
@@ -76,15 +278,6 @@
   .btn-outline-navy{background:transparent;color:var(--cip-navy);border-color:var(--cip-navy);}
 
   /* Barra institucional superior */
-  .top-strip{
-    background:#fff;
-    border-bottom:1px solid var(--gob-gris-claro);
-    padding:10px 0;
-  }
-  .top-strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
-  .top-strip img{height:34px;width:auto;}
-  .top-strip .tag{font-size:.78rem;color:var(--muted);font-weight:600;}
-
   /* Header / nav */
   header.main-nav{
     background:#fff;
@@ -100,7 +293,17 @@
   nav.links a{font-family:'Montserrat';font-weight:600;font-size:.9rem;color:var(--ink);}
   nav.links a:hover{color:var(--cip-navy);}
   .nav-cta{font-family:'Montserrat';font-weight:700;font-size:.85rem;background:var(--cip-navy);color:#fff;padding:11px 20px;border-radius:6px;}
-  .nav-cta:hover{background:#2b3159;}
+  .nav-cta:hover{background:#9E470D;}
+  /* "Reserva" como botón naranja dentro de los enlaces */
+  nav.links a.nav-btn-reserva{
+    background:var(--cip-navy);
+    color:#fff;
+    padding:11px 20px;
+    border-radius:6px;
+    font-weight:700;
+    font-size:.85rem;
+  }
+  nav.links a.nav-btn-reserva:hover{background:#9E470D;color:#fff;}
   .nav-row{position:relative;}
   .nav-toggle{
     display:none;
@@ -119,29 +322,55 @@
     outline-offset:3px;
   }
 
+  /* Fondo del hero: dos fotos partidas en diagonal, con velo para legibilidad */
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+  }
+  .hero-bg-half{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+  }
+  .hero-bg-half img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .hero-bg-left{clip-path:polygon(0 0,58% 0,42% 100%,0 100%);}
+  .hero-bg-right{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);}
+  .hero-bg-left img{object-position:center left;filter:brightness(1.22) saturate(1.15) contrast(1.05);}
+  .hero-bg-right img{object-position:center center;filter:saturate(1.1) contrast(1.05);transform:translateX(26%);}
+  /* filo de luz sobre el corte diagonal */
+  .hero-bg-right{filter:drop-shadow(-1px 0 6px rgba(255,255,255,.28));}
+  .hero-bg-veil{
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(100deg,rgba(12,12,16,.86) 0%,rgba(12,12,16,.74) 50%,rgba(12,12,16,.42) 100%),
+      linear-gradient(180deg,rgba(12,12,16,.50) 0%,rgba(12,12,16,.05) 42%,rgba(12,12,16,.55) 100%);
+  }
+
   /* Hero */
   .hero{
-    background:linear-gradient(135deg, var(--cip-navy) 0%, #2c3260 55%, #241f4d 100%);
+    background:linear-gradient(135deg, var(--cip-navy) 0%, #9E470D 55%, #7A350A 100%);
     color:#fff;
     padding:100px 0 90px;
     position:relative;
     overflow:hidden;
   }
-  .hero::after{
-    content:"";
-    position:absolute;right:-120px;top:-120px;width:480px;height:480px;border-radius:50%;
-    background:radial-gradient(circle, rgba(238,137,54,.25), transparent 70%);
-  }
   .hero .wrap{position:relative;z-index:1;}
   .hero h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:900;max-width:780px;color:#fff;}
-  .hero p.lead{font-size:1.15rem;max-width:640px;color:#D9DCEE;}
+  .hero p.lead{font-size:1.15rem;max-width:640px;color:#F6DCC4;}
   .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px;}
   .hero-badges{display:flex;gap:28px;flex-wrap:wrap;margin-top:56px;padding-top:32px;border-top:1px solid rgba(255,255,255,.15);}
   .hero-badges .badge{font-family:'Montserrat';font-weight:700;font-size:.85rem;color:#fff;display:flex;align-items:center;gap:10px;}
   .hero-badges .dot{width:8px;height:8px;border-radius:50%;flex:none;}
 
   /* Quiénes somos */
-  .quienes{background:#fff;}
+  .quienes{background:rgba(255,255,255,.38);}
   .quienes-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;}
   .quienes-text p{font-size:1.05rem;color:#2c2c2c;}
   .pillars{display:flex;flex-direction:column;gap:20px;}
@@ -159,10 +388,24 @@
     background:var(--cip-navy);border-radius:6px;
   }
   .mission-label{font-family:'Montserrat';font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cip-orange);display:block;margin-bottom:10px;}
-  .mission-block p{color:#DEE1F0;font-size:.92rem;margin:0;}
+  .mission-block p{color:#FBE7D4;font-size:.92rem;margin:0;}
 
   /* Servicios */
-  .servicios{background:var(--gob-gris-claro);}
+  .servicios{background:rgba(223,224,225,.45);}
+  /* acentos propios por sección (el resto del sitio sigue en naranja) */
+  #servicios{--sec:#373E72;--sec-suave:#E9EBF4;}   /* azul marino */
+  #espacios{--sec:#8B0E1E;--sec-suave:#F7E8EA;}    /* rojo carmesí */
+  #servicios .eyebrow,
+  #espacios .eyebrow{color:var(--sec);}
+  #servicios .section-head h2,
+  #espacios .section-head h2{color:var(--sec);}
+  #servicios .cat-title{color:var(--sec);}
+  #servicios .card .icon svg{stroke:var(--sec);}
+  #servicios .card .icon{background:var(--sec-suave) !important;}
+  #servicios .pillar{border-left-color:var(--sec);}
+  #servicios .pillar h4{color:var(--sec);}
+  #servicios .card .benefit{color:var(--sec);}
+  #espacios .espacio-note a{color:var(--sec);}
   .servicios-tabs-label{display:flex;align-items:center;gap:10px;margin:0 0 20px 0;}
   .servicios-tabs-label .swatch{width:12px;height:12px;border-radius:3px;flex:none;}
   .cat-title{font-family:'Montserrat';font-weight:800;font-size:1.15rem;color:var(--cip-navy);margin-bottom:20px;}
@@ -174,7 +417,7 @@
   .card .icon{
     width:44px;height:44px;border-radius:8px;
     display:flex;align-items:center;justify-content:center;
-    margin-bottom:16px;
+    margin:0 auto 16px;
   }
   .card .icon svg{width:22px;height:22px;}
   .card h4{font-size:1rem;color:var(--ink);margin-bottom:8px;}
@@ -186,8 +429,18 @@
   .card .benefit::before{content:"→";flex:none;}
 
   /* Espacios */
-  .espacios{background:#fff;}
-  .espacios-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+  .espacios{background:rgba(255,255,255,.38);}
+  /* flex en vez de grid: la última fila queda centrada */
+  .espacios-grid{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+  }
+  .espacios-grid > .espacio-card{
+    flex:0 1 calc((100% - 54px) / 4);   /* 4 columnas con 3 separaciones */
+    min-width:0;
+  }
   .espacio-card{
     border-radius:8px;overflow:hidden;position:relative;
     background:var(--cip-navy);color:#fff;
@@ -201,13 +454,303 @@
   .espacio-card.v3{background:var(--cip-magenta);}
   .espacio-card.v4{background:var(--gob-verde);}
   .espacio-card.v5{background:var(--cip-orange);}
-  .espacio-note{margin-top:24px;color:var(--muted);font-size:.9rem;}
+  .espacio-card.con-foto{min-height:210px;background:#101226;}
+  .espacio-card.con-foto img.espacio-foto{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;transition:transform .5s ease;
+  }
+  .espacio-card.con-foto::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,12,30,0) 0%,rgba(10,12,30,.30) 45%,rgba(10,12,30,.86) 100%);
+  }
+  .espacio-card.con-foto h4,.espacio-card.con-foto p{position:relative;z-index:2;}
+  .espacio-card.con-foto:hover img.espacio-foto{transform:scale(1.06);}
+  .espacio-note{margin:12px 0 0;color:var(--muted);font-size:.9rem;}
+
+  /* --- Sección Espacios: tarjetas interactivas, panel de máquinas y burbuja --- */
+  .espacios-grid{position:relative;}
+  /* espacio para que la burbuja no pise el párrafo de entrada */
+  .espacios .section-head{margin-bottom:78px;}
+  button.espacio-card{
+    width:100%;
+    font-family:inherit;
+    border:0;
+    text-align:left;
+    -webkit-appearance:none;
+    appearance:none;
+    cursor:pointer;
+  }
+  .ec-titulo{
+    display:block;
+    font-family:'Montserrat',sans-serif;
+    font-weight:700;
+    font-size:.98rem;
+    margin-bottom:4px;
+    color:#fff;
+  }
+  .ec-sub{display:block;font-size:.8rem;color:rgba(255,255,255,.88);}
+  /* por encima del velo de la foto (que va en z-index 1) */
+  .espacio-card.con-foto .ec-titulo,
+  .espacio-card.con-foto .ec-sub{position:relative;z-index:2;}
+  /* las tarjetas interactivas se distinguen con la foto real y el cursor,
+     sin marcos ni indicadores añadidos */
+  .espacio-toggle{transition:box-shadow .25s ease,transform .25s ease;}
+  .espacio-toggle:hover{box-shadow:0 14px 28px rgba(194,90,18,.28);transform:translateY(-2px);}
+  .espacio-toggle:focus-visible{outline:3px solid var(--cip-navy);outline-offset:6px;}
+
+  /* vista de máquinas a pantalla completa */
+  .maquinas-overlay{
+    --mp-acento:#8B0E1E;      /* carmesí oscuro: botones y puntos */
+    --mp-texto:#121212;       /* negro para títulos y textos */
+    --mp-acento-suave:rgba(139,14,30,.22);
+    position:fixed;
+    inset:0;
+    z-index:120;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:clamp(12px,3vh,34px) clamp(12px,3vw,34px);
+    background:rgba(16,18,38,.62);
+    -webkit-backdrop-filter:blur(3px);
+    backdrop-filter:blur(3px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    opacity:0;
+    transition:opacity .24s ease;
+  }
+  .maquinas-overlay[hidden]{display:none;}
+  .maquinas-overlay.is-visible{opacity:1;}
+  body.mp-bloqueado{overflow:hidden;}
+  .mp-shell{
+    width:100%;
+    max-width:1320px;
+    margin:auto;
+    background:#fff;
+    border-radius:14px;
+    padding:26px 30px 34px;
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+    transform:translateY(14px);
+    transition:transform .24s ease;
+  }
+  .maquinas-overlay.is-visible .mp-shell{transform:none;}
+  .mp-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:18px;
+  }
+  .mp-head h2{font-size:1.05rem;color:var(--mp-texto);margin:0;}
+  .mp-close{
+    flex:none;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid var(--gob-gris-claro);
+    background:#fff;
+    color:var(--mp-acento);
+    font-size:1.4rem;
+    line-height:1;
+    cursor:pointer;
+    display:grid;
+    place-items:center;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .mp-close:hover{background:var(--mp-acento);color:#fff;border-color:var(--mp-acento);}
+  .mp-close:focus-visible{outline:3px solid var(--cip-orange);outline-offset:2px;}
+  /* navegación entre máquinas: puntos con burbuja de nombre */
+  .mp-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:6px;
+    overflow:visible;
+    padding:6px 0 18px;
+    margin-bottom:30px;
+    border-bottom:1px solid var(--gob-gris-claro);
+  }
+  .mp-dot{
+    position:relative;
+    flex:none;
+    width:28px;
+    height:28px;
+    padding:0;
+    border:0;
+    background:transparent;
+    border-radius:50%;
+    cursor:pointer;
+    display:grid;
+    place-items:center;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .mp-dot::before{
+    content:"";
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    border:2px solid var(--mp-acento);
+    background:transparent;
+    transition:background .2s ease,transform .2s ease,width .2s ease,height .2s ease;
+  }
+  .mp-dot:hover::before{background:var(--mp-acento-suave);}
+  .mp-dot[aria-selected="true"]::before{
+    background:var(--mp-acento);
+    width:13px;
+    height:13px;
+  }
+  .mp-dot:focus-visible{outline:3px solid var(--cip-orange);outline-offset:2px;}
+
+  .mp-dot-tip{
+    position:absolute;
+    top:calc(100% + 10px);
+    left:50%;
+    transform:translateX(-50%) translateY(-4px);
+    width:max-content;
+    max-width:260px;
+    background:var(--mp-acento);
+    color:#fff;
+    font-family:'Montserrat',sans-serif;
+    font-weight:700;
+    font-size:.72rem;
+    line-height:1.3;
+    padding:6px 10px;
+    border-radius:8px;
+    white-space:normal;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .18s ease,transform .18s ease;
+    z-index:6;
+    box-shadow:0 8px 20px rgba(16,18,38,.28);
+  }
+  .mp-dot-tip::after{
+    content:"";
+    position:absolute;
+    bottom:100%;
+    left:50%;
+    transform:translateX(-50%);
+    border:5px solid transparent;
+    border-bottom-color:var(--mp-acento);
+  }
+  .mp-dot:hover .mp-dot-tip,
+  .mp-dot:focus-visible .mp-dot-tip{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+  /* el primero y el último no se salen del contenedor */
+  .mp-dot:first-child .mp-dot-tip{left:0;transform:translateX(0) translateY(-4px);}
+  .mp-dot:first-child .mp-dot-tip::after{left:14px;}
+  .mp-dot:first-child:hover .mp-dot-tip,
+  .mp-dot:first-child:focus-visible .mp-dot-tip{transform:translateX(0) translateY(0);}
+  .mp-dot:last-child .mp-dot-tip{left:auto;right:0;transform:translateX(0) translateY(-4px);}
+  .mp-dot:last-child .mp-dot-tip::after{left:auto;right:14px;}
+  .mp-dot:last-child:hover .mp-dot-tip,
+  .mp-dot:last-child:focus-visible .mp-dot-tip{transform:translateX(0) translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .mp-dot-tip{transition:none;}
+  }
+
+  .mp-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;align-items:start;}
+  .mp-grid--simple{grid-template-columns:1fr;}
+  .mp-foto{
+    background:linear-gradient(160deg,#f5f5f7 0%,#e8e8ee 55%,#f2f2f5 100%);
+    border-radius:10px;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:200px;
+  }
+  .mp-foto img{max-width:100%;height:auto;max-height:420px;object-fit:contain;}
+  .mp-titulo{font-size:1.35rem;color:var(--mp-texto);margin:0 0 4px;}
+  .mp-sub--arriba{margin:0 0 22px;}
+  .mp-sub{color:var(--muted);font-size:.92rem;margin:0 0 18px;}
+  .mp-bloque + .mp-bloque{margin-top:20px;}
+  .mp-bloque h4{
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    color:var(--mp-texto);
+    margin:0 0 8px;
+  }
+  .mp-bloque ul{margin:0;padding-left:18px;color:#2c2c2c;font-size:.92rem;}
+  .mp-bloque li + li{margin-top:7px;}
+  .mp-bloque p{font-size:.92rem;color:#2c2c2c;margin:0;}
+  .mp-extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:24px;}
+  .mp-extra figure{
+    margin:0;
+    background:#f4f5f9;
+    border-radius:8px;
+    padding:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .mp-extra img{max-width:100%;height:auto;object-fit:contain;}
+  .mp-estado{margin:0;color:var(--muted);font-size:.92rem;}
+
+  /* burbuja de pensamiento */
+  .burbuja-maquinas{
+    position:absolute;
+    z-index:6;
+    max-width:260px;
+    background:#fff;
+    color:var(--sec,var(--cip-navy));
+    border:1px solid var(--gob-gris-claro);
+    border-radius:18px;
+    padding:10px 16px;
+    font-family:'Montserrat',sans-serif;
+    font-weight:700;
+    font-size:.8rem;
+    line-height:1.35;
+    box-shadow:0 12px 26px rgba(194,90,18,.18);
+    pointer-events:none;
+    animation:burbuja-flota 2.8s ease-in-out infinite;
+  }
+  .burbuja-maquinas::after{
+    content:"";
+    position:absolute;
+    left:24px;
+    bottom:-9px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#fff;
+    border:1px solid var(--gob-gris-claro);
+  }
+  .burbuja-maquinas::before{
+    content:"";
+    position:absolute;
+    left:16px;
+    bottom:-21px;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#fff;
+    border:1px solid var(--gob-gris-claro);
+  }
+  @keyframes burbuja-flota{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .burbuja-maquinas{animation:none;}
+    .maquinas-overlay,.mp-shell{transition:none;}
+    .mp-shell{transform:none;}
+  }
   .espacio-note a{color:var(--cip-navy);font-weight:700;text-decoration:underline;}
 
   /* Cómo funciona */
-  .como-funciona{background:var(--cip-navy);color:#fff;}
-  .como-funciona .section-head h2{color:#fff;}
-  .como-funciona .section-head p{color:#C4CAE6;}
+  .como-funciona{
+    --cf-fondo:#4B2A70;      /* violeta */
+    --cf-texto:#DCD2EC;
+    --cf-acento:#C9B6EA;
+    background:var(--cf-fondo);
+    color:#fff;
+  }
+  .como-funciona .section-head h2{color:var(--cip-orange);}
+  .como-funciona .section-head p{color:var(--cf-texto);}
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;counter-reset:step;}
   .step{
     border-top:3px solid rgba(255,255,255,.25);
@@ -219,18 +762,29 @@
     display:block;margin-bottom:10px;
   }
   .step h4{font-size:.95rem;color:#fff;margin-bottom:6px;}
-  .step p{font-size:.82rem;color:#C4CAE6;margin:0;}
+  .step p{font-size:.82rem;color:var(--cf-texto);margin:0;}
 
   /* Banco de empresas */
   .banco{
-    background:linear-gradient(120deg, var(--cip-orange), #d9741f);
-    color:#1a1408;
+    background:var(--gob-negro);
+    color:#fff;
+    position:relative;
+    overflow:hidden;
   }
+  .banco-nodes{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+  }
+  .banco .wrap{position:relative;z-index:1;}
   .banco-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
-  .banco h2{font-size:clamp(1.6rem,3vw,2.1rem);color:#231a08;font-weight:900;}
-  .banco p.lead{font-size:1.05rem;color:#3a2c10;max-width:460px;}
+  .banco h2{font-size:clamp(1.6rem,3vw,2.1rem);color:#fff;font-weight:900;}
+  .banco p.lead{font-size:1.05rem;color:#EDEDED;max-width:460px;}
   .banco .btn-primary{background:var(--cip-navy);color:#fff;}
-  .banco .btn-primary:hover{background:#2b3159;}
+  .banco .btn-primary:hover{background:#9E470D;}
   .form-card{
     background:#fff;border-radius:10px;padding:32px;
     box-shadow:0 12px 32px rgba(0,0,0,.12);
@@ -250,10 +804,17 @@
   .aliado-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
 
   /* Footer */
-  footer{background:#161829;color:#B9BDD6;padding:56px 0 28px;}
+  footer{background:#150C05;color:#E0C4A8;padding:56px 0 28px;}
+  .footer-institucional{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding-bottom:26px;margin-bottom:34px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .footer-institucional img{height:34px;width:auto;}
+  .footer-institucional span{font-size:.78rem;color:#E0C4A8;font-weight:600;}
   .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px;}
   footer h4{color:#fff;font-size:.9rem;margin-bottom:14px;}
-  footer p, footer a{font-size:.85rem;color:#B9BDD6;}
+  footer p, footer a{font-size:.85rem;color:#E0C4A8;}
   footer a:hover{color:#fff;}
   footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
   .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;font-size:.78rem;color:#8489A8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
@@ -276,18 +837,95 @@
     header.main-nav.is-open nav.links{display:flex;}
     nav.links a{padding:10px 0;width:100%;}
     .footer-grid{grid-template-columns:1fr;}
+    .mp-grid{grid-template-columns:1fr;gap:22px;}
+    .mp-foto{min-height:0;}
+    .mp-foto img{max-height:320px;}
+    .maquinas-overlay{padding:0;}
+    .mp-shell{padding:16px 16px 28px;border-radius:0;min-height:100%;}
+    .mp-extra{grid-template-columns:1fr;}
+    .burbuja-maquinas{max-width:calc(100% - 24px);font-size:.76rem;}
+    .espacios-grid > .espacio-card{flex-basis:calc((100% - 18px) / 2);}
+    .hero-bg-veil{
+      background:
+        linear-gradient(180deg,rgba(12,12,16,.90) 0%,rgba(12,12,16,.84) 55%,rgba(12,12,16,.92) 100%);
+    }
+  }
+  @media (max-width:620px){
+    .espacios-grid > .espacio-card{flex-basis:100%;}
   }
 </style>
+<script>
+  /* que el navegador no restaure la posición anterior al recargar */
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+</script>
 </head>
 <body>
 
-<!-- Barra institucional: la Gobernación siempre en primer plano -->
-<div class="top-strip">
-  <div class="wrap">
-    <img src="assets/img/oficina-lockup.png" alt="Gobernación de Sucre — Oficina de Innovación, Tecnología y Competitividad">
-    <span class="tag">Portal institucional del Centro de Innovación y Productividad</span>
+<!-- Intro de entrada -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-brillo"></div>
+  <div class="intro-corona">
+      <i style="--a:-64deg;--i:4"></i>
+      <i style="--a:-48deg;--i:3"></i>
+      <i style="--a:-32deg;--i:2"></i>
+      <i style="--a:-16deg;--i:1"></i>
+      <i style="--a:0deg;--i:0"></i>
+      <i style="--a:16deg;--i:1"></i>
+      <i style="--a:32deg;--i:2"></i>
+      <i style="--a:48deg;--i:3"></i>
+      <i style="--a:64deg;--i:4"></i>
   </div>
+  <img class="intro-logo" src="assets/img/cip-logo.png" alt="">
+  <div class="intro-flash"></div>
 </div>
+<script>
+  (function () {
+    var intro = document.getElementById('intro');
+    if (!intro) return;
+
+    var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reducido) {
+      if (intro.parentNode) intro.parentNode.removeChild(intro);
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    document.body.classList.add('intro-activo');
+
+    var timers = [];
+    function paso(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    var terminado = false;
+
+    function terminar() {
+      if (terminado) return;
+      terminado = true;
+      timers.forEach(clearTimeout);
+      document.body.classList.remove('intro-activo');
+      intro.classList.add('sale');
+      window.scrollTo(0, 0);
+      document.dispatchEvent(new CustomEvent('cip:intro-fin'));
+      setTimeout(function () {
+        if (intro.parentNode) intro.parentNode.removeChild(intro);
+      }, 580);
+    }
+
+    paso(function () { intro.classList.add('visible'); }, 60);
+    paso(function () { intro.classList.add('parpadea'); }, 820);      // 0.22 x 3 = 660ms
+    paso(function () { intro.classList.remove('parpadea'); intro.classList.add('sacude'); }, 1480);
+    paso(function () { intro.classList.remove('sacude'); intro.classList.add('enciende'); }, 1880); // sacudida dura 400ms
+    paso(function () { intro.classList.add('inunda'); }, 2520);
+    paso(terminar, 3600);
+
+    intro.addEventListener('click', terminar);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') terminar();
+    });
+  })();
+</script>
+
+<!-- Fondo animado de nodos -->
+<canvas id="bg-nodes" aria-hidden="true"></canvas>
 
 <!-- Navegación -->
 <header class="main-nav">
@@ -301,16 +939,31 @@
       <a href="#quienes-somos">Quiénes somos</a>
       <a href="#servicios">Servicios</a>
       <a href="#espacios">Espacios</a>
-<a href="reserva.html">Reserva</a>
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#contacto">Contacto</a>
+      <a href="reserva.html" class="nav-btn-reserva">Reserva</a>
     </nav>
     <a href="#banco-empresas" class="nav-cta">Banco de Empresas</a>
   </div>
 </header>
+<script>
+  /* La barra se oculta de entrada y entra con la animación de paneles */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('nav-oculta');
+  }
+</script>
 
 <!-- HERO -->
 <section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-bg-half hero-bg-left">
+      <img src="assets/img/tecnologia.jpg" alt="">
+    </div>
+    <div class="hero-bg-half hero-bg-right">
+      <img src="assets/img/team.jpg" alt="">
+    </div>
+    <div class="hero-bg-veil"></div>
+  </div>
   <div class="wrap">
     <span class="eyebrow on-dark">Oficina de Innovación, Tecnología y Competitividad · Gobernación de Sucre</span>
     <h1>Impulsamos la productividad, la innovación y la competitividad de Sucre</h1>
@@ -369,68 +1022,68 @@
       <p>El CIP asesora y, además, pone a disposición espacios y equipos para que empresas y emprendedores prototipen, creen y validen sus soluciones antes de escalar.</p>
     </div>
 
-    <div class="servicios-tabs-label"><span class="swatch" style="background:var(--cip-navy)"></span><span class="cat-title" style="margin:0">Servicios empresariales</span></div>
+    <div class="servicios-tabs-label"><span class="swatch" style="background:var(--sec)"></span><span class="cat-title" style="margin:0">Servicios empresariales</span></div>
     <div class="card-grid">
       <div class="card">
-        <div class="icon" style="background:#E9EAF3"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-navy)" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+        <div class="icon" style="background:var(--sec-suave)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-navy)" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
         <h4>Inteligencia de mercados y estrategia territorial</h4>
         <p class="desc">Vigilancia de mercado, tendencias y análisis de competencia para identificar oportunidades reales de negocio.</p>
         <div class="benefit">Información real de mercado para decidir con criterio.</div>
       </div>
       <div class="card">
-        <div class="icon" style="background:#E9EAF3"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-navy)" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <div class="icon" style="background:var(--sec-suave)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-navy)" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
         <h4>Gestión de la productividad e innovación DUI</h4>
         <p class="desc">Mejora de procesos, digitalización e innovación aplicada dentro de la operación diaria de la empresa.</p>
         <div class="benefit">Procesos más eficientes sin detener la producción.</div>
       </div>
       <div class="card">
-        <div class="icon" style="background:#E9EAF3"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-navy)" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div>
+        <div class="icon" style="background:var(--sec-suave)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-navy)" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div>
         <h4>Estructuración y financiación de proyectos</h4>
         <p class="desc">Formulación técnica de proyectos y acompañamiento para acceder a convocatorias y cofinanciación.</p>
         <div class="benefit">Proyectos con mejores condiciones para conseguir recursos.</div>
       </div>
       <div class="card">
-        <div class="icon" style="background:#E9EAF3"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-navy)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div class="icon" style="background:var(--sec-suave)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-navy)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
         <h4>Extensionismo tecnológico y difusión de soluciones</h4>
         <p class="desc">Asistencia técnica personalizada en sitio, bajo el enfoque de aprender haciendo.</p>
         <div class="benefit">Adopción tecnológica acompañada paso a paso.</div>
       </div>
     </div>
 
-    <div class="servicios-tabs-label"><span class="swatch" style="background:var(--cip-orange)"></span><span class="cat-title" style="margin:0">Servicios técnicos y espacios</span></div>
+    <div class="servicios-tabs-label"><span class="swatch" style="background:var(--sec)"></span><span class="cat-title" style="margin:0">Servicios técnicos y espacios</span></div>
     <div class="card-grid">
       <div class="card">
-        <div class="icon" style="background:#FCEEE0"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-orange)" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <div class="icon" style="background:var(--sec-suave)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sec)" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M8 21h8M12 18v3"/></svg></div>
         <h4>Acompañamiento en coworking</h4>
         <p class="desc">Espacio de trabajo para consultores, emprendedores y equipos que necesitan avanzar sus proyectos.</p>
         <div class="benefit">Infraestructura disponible sin montar oficina propia.</div>
       </div>
       <div class="card">
-        <div class="icon" style="background:#FCEEE0"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-orange)" stroke-width="2"><path d="M12 2a5 5 0 015 5c0 2-1 3-2 4-1 1-1 2-1 3H10c0-1 0-2-1-3-1-1-2-2-2-4a5 5 0 015-5z"/><path d="M9 18h6M10 21h4"/></svg></div>
+        <div class="icon" style="background:var(--sec-suave)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sec)" stroke-width="2"><path d="M12 2a5 5 0 015 5c0 2-1 3-2 4-1 1-1 2-1 3H10c0-1 0-2-1-3-1-1-2-2-2-4a5 5 0 015-5z"/><path d="M9 18h6M10 21h4"/></svg></div>
         <h4>Laboratorio de creatividad e innovación</h4>
         <p class="desc">Espacio para generar ideas, definir modelos de negocio y trabajar con metodologías como Design Thinking.</p>
         <div class="benefit">Ideas convertidas en propuestas concretas.</div>
       </div>
       <div class="card">
-        <div class="icon" style="background:#FCEEE0"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-orange)" stroke-width="2"><rect x="2" y="4" width="14" height="10" rx="1"/><path d="M6 18h6M9 14v4"/><circle cx="19" cy="15" r="3"/><path d="M19 12v1M19 17v1M16.5 15h1M20.5 15h1"/></svg></div>
+        <div class="icon" style="background:var(--sec-suave)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sec)" stroke-width="2"><rect x="2" y="4" width="14" height="10" rx="1"/><path d="M6 18h6M9 14v4"/><circle cx="19" cy="15" r="3"/><path d="M19 12v1M19 17v1M16.5 15h1M20.5 15h1"/></svg></div>
         <h4>Laboratorio de negocios digitales</h4>
         <p class="desc">Acompañamiento para llevar procesos comerciales, de ventas e inventario a herramientas digitales.</p>
         <div class="benefit">Gestión comercial más ordenada y trazable.</div>
       </div>
       <div class="card">
-        <div class="icon" style="background:#FCEEE0"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-orange)" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+        <div class="icon" style="background:var(--sec-suave)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sec)" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
         <h4>Laboratorio de prototipado digital</h4>
         <p class="desc">Impresión 3D, escáner 3D y diseño asistido para construir prototipos antes de invertir en producción.</p>
         <div class="benefit">Validar el producto antes de escalar la inversión.</div>
       </div>
       <div class="card">
-        <div class="icon" style="background:#FCEEE0"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-orange)" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg></div>
+        <div class="icon" style="background:var(--sec-suave)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sec)" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg></div>
         <h4>Laboratorio de prototipado, unión y corte</h4>
         <p class="desc">Router CNC, cortadora láser y plotters para elaborar piezas físicas y series cortas.</p>
         <div class="benefit">Pasar de la idea al objeto real.</div>
       </div>
       <div class="card">
-        <div class="icon" style="background:#FCEEE0"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cip-orange)" stroke-width="2"><path d="M3 17l4-6 4 3 4-8 6 11"/></svg></div>
+        <div class="icon" style="background:var(--sec-suave)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sec)" stroke-width="2"><path d="M3 17l4-6 4 3 4-8 6 11"/></svg></div>
         <h4>Laboratorio de productividad</h4>
         <p class="desc">Espacio y herramientas para trabajar mejora continua, Lean y Kaizen aplicados a la operación.</p>
         <div class="benefit">Cuellos de botella identificados con método.</div>
@@ -446,17 +1099,46 @@
       <span class="eyebrow">Espacios del CIP</span>
       <h2>Infraestructura disponible para empresas y emprendedores</h2>
       <p>Estos son los espacios físicos del CIP Sucre, disponibles para el trabajo diario de empresas y emprendedores del departamento.</p>
+    <p class="espacio-note">Para conocer o reservar un espacio, use la <a href="reserva.html">Agenda</a> o escriba al correo institucional del CIP en la sección de contacto.</p>
     </div>
     <div class="espacios-grid">
-      <div class="espacio-card"><h4>Coworking</h4><p>Puestos de trabajo compartido</p></div>
-      <div class="espacio-card v2"><h4>Laboratorio digital</h4><p>Negocios y herramientas digitales</p></div>
-      <div class="espacio-card v3"><h4>Laboratorio de creatividad e innovación</h4><p>Ideación y modelos de negocio</p></div>
-      <div class="espacio-card v4"><h4>Laboratorio de productividad</h4><p>Mejora continua y procesos</p></div>
-      <div class="espacio-card v5"><h4>Laboratorio de prototipado digital</h4><p>Impresión y escaneo 3D</p></div>
-      <div class="espacio-card"><h4>Laboratorio de unión y corte</h4><p>Router CNC y corte láser</p></div>
-      <div class="espacio-card v2"><h4>Auditorio y espacios de formación</h4><p>Capacitaciones y encuentros</p></div>
+      <button type="button" class="espacio-card con-foto espacio-toggle" data-laboratorio="laboratorio-prototipado-digital" aria-expanded="false" aria-controls="panel-maquinas">
+        <img class="espacio-foto" src="assets/img/infraestructura/prototipado.jpg" alt="Laboratorio de prototipado digital con impresión 3D" loading="lazy">
+        <span class="ec-titulo">Laboratorio de prototipado digital</span>
+        <span class="ec-sub">Impresión y escaneo 3D</span>
+      </button>
+      <button type="button" class="espacio-card con-foto espacio-toggle" data-laboratorio="laboratorio-union-y-corte" aria-expanded="false" aria-controls="panel-maquinas">
+        <img class="espacio-foto" src="assets/img/infraestructura/union-corte.jpg" alt="Laboratorio de unión y corte: router CNC y corte láser del CIP Sucre" loading="lazy">
+        <span class="ec-titulo">Laboratorio de unión y corte</span>
+        <span class="ec-sub">Router CNC y corte láser</span>
+      </button>
+      <div class="espacio-card con-foto">
+        <img class="espacio-foto" src="assets/img/infraestructura/coworking.jpg" alt="Personas trabajando en el coworking del CIP Sucre" loading="lazy">
+        <h4>Coworking</h4><p>Puestos de trabajo compartido</p>
+      </div>
+      <div class="espacio-card con-foto">
+        <img class="espacio-foto" src="assets/img/infraestructura/laboratorio-digital.jpg" alt="Laboratorio de negocios digitales del CIP Sucre" loading="lazy">
+        <h4>Laboratorio digital</h4><p>Negocios y herramientas digitales</p>
+      </div>
+      <div class="espacio-card con-foto">
+        <img class="espacio-foto" src="assets/img/infraestructura/creatividad.jpg" alt="Laboratorio de creatividad e innovación del CIP Sucre" loading="lazy">
+        <h4>Laboratorio de creatividad e innovación</h4><p>Ideación y modelos de negocio</p>
+      </div>
+      <div class="espacio-card con-foto">
+        <img class="espacio-foto" src="assets/img/infraestructura/productividad.jpg" alt="Laboratorio de productividad del CIP Sucre" loading="lazy">
+        <h4>Laboratorio de productividad</h4><p>Mejora continua y procesos</p>
+      </div>
+      <div class="espacio-card con-foto v2">
+        <img class="espacio-foto" src="assets/img/infraestructura/formacion.jpg" alt="Espacios de formación y auditorio del CIP Sucre" loading="lazy">
+        <h4>Auditorio y espacios de formación</h4><p>Capacitaciones y encuentros</p>
+      </div>
+      <div class="burbuja-maquinas" id="burbuja-maquinas" data-destino="0" role="status" hidden>
+        Click para ver las máquinas
+      </div>
+      <div class="burbuja-maquinas" id="burbuja-maquinas-2" data-destino="1" aria-hidden="true" hidden>
+        Click para ver las máquinas
+      </div>
     </div>
-    <p class="espacio-note">Para conocer o reservar un espacio, use la <a href="reserva.html">Agenda</a> o escriba al correo institucional del CIP en la sección de contacto.</p>
   </div>
 </section>
 
@@ -482,9 +1164,10 @@
 
 <!-- BANCO DE EMPRESAS -->
 <section class="banco" id="banco-empresas">
+  <canvas class="banco-nodes" id="banco-nodes" aria-hidden="true"></canvas>
   <div class="wrap banco-inner">
     <div>
-      <span class="eyebrow" style="color:#231a08">Banco de Empresas</span>
+      <span class="eyebrow" style="color:var(--cip-orange)">Banco de Empresas</span>
       <h2>Haga parte del Banco de Empresas del CIP Sucre</h2>
       <p class="lead">Registre su empresa, emprendimiento o asociación para que la Oficina de Innovación, Tecnología y Competitividad cuente con su información al momento de convocatorias, servicios y oportunidades de innovación y productividad del departamento.</p>
       <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=rLXU3l8yFEKUOSLZjAG5yM2948VQJjdLrhbzQD2vu6NUNlU0TVpZUk0xRFJNUlBFOEpLMEdVTUNPNC4u" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:8px;">Inscribirme ahora</a>
@@ -516,6 +1199,10 @@
 <!-- FOOTER / CONTACTO -->
 <footer id="contacto">
   <div class="wrap">
+    <div class="footer-institucional">
+      <img src="assets/img/oficina-lockup-2.png" alt="Gobernación de Sucre — Oficina de Innovación, Tecnología y Competitividad">
+      <span>Portal institucional del Centro de Innovación y Productividad</span>
+    </div>
     <div class="footer-grid">
       <div>
         <h4>CIP Sucre</h4>
@@ -557,5 +1244,370 @@
     }
   })();
 </script>
+<script>
+  /* Fondo animado de nodos conectados.
+     Se usa dos veces: en toda la página y dentro del bloque negro. */
+  (function () {
+    function crearCampo(canvas, cfg) {
+      if (!canvas || !canvas.getContext) return null;
+
+      var ctx = canvas.getContext('2d');
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var W = 0, H = 0, nodes = [], rafId = null, last = 0, LINK = 175, enVista = true;
+      var SPEED = cfg.speed || 0.38;
+
+      function medir() {
+        W = canvas.clientWidth || window.innerWidth;
+        H = canvas.clientHeight || window.innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        LINK = Math.max(110, Math.min(175, W * 0.12));
+        var total = Math.round(Math.min(cfg.max, Math.max(cfg.min, (W * H) / cfg.densidad)));
+
+        nodes = [];
+        for (var i = 0; i < total; i++) {
+          nodes.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * SPEED,
+            vy: (Math.random() - 0.5) * SPEED,
+            r: 1.1 + Math.random() * 1.7,
+            accent: Math.random() < 0.16
+          });
+        }
+      }
+
+      function pintar() {
+        ctx.clearRect(0, 0, W, H);
+
+        for (var i = 0; i < nodes.length; i++) {
+          var a = nodes[i];
+          for (var j = i + 1; j < nodes.length; j++) {
+            var b = nodes[j];
+            var dx = a.x - b.x;
+            var dy = a.y - b.y;
+            var d2 = dx * dx + dy * dy;
+            if (d2 > LINK * LINK) continue;
+            var t = 1 - Math.sqrt(d2) / LINK;
+            ctx.strokeStyle = 'rgba(' + cfg.color + ',' + (t * cfg.alfaLinea).toFixed(3) + ')';
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+
+        for (var k = 0; k < nodes.length; k++) {
+          var n = nodes[k];
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(' + (n.accent ? cfg.acento : cfg.color) + ',' + (n.accent ? 1 : cfg.alfaPunto) + ')';
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function paso(dt) {
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          n.x += n.vx * dt;
+          n.y += n.vy * dt;
+          if (n.x < -20) n.x = W + 20;
+          else if (n.x > W + 20) n.x = -20;
+          if (n.y < -20) n.y = H + 20;
+          else if (n.y > H + 20) n.y = -20;
+        }
+      }
+
+      function bucle(now) {
+        rafId = requestAnimationFrame(bucle);
+        if (now - last < 1000 / 30) return;
+        var dt = Math.min(now - last, 60) / 16.67;
+        last = now;
+        paso(dt);
+        pintar();
+      }
+
+      function arrancar() {
+        if (reduce || rafId !== null || !enVista) return;
+        last = performance.now();
+        rafId = requestAnimationFrame(bucle);
+      }
+
+      function detener() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      medir();
+      pintar();
+      arrancar();
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(function () { medir(); pintar(); }).observe(canvas);
+      } else {
+        window.addEventListener('resize', function () { medir(); pintar(); });
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) detener();
+        else arrancar();
+      });
+
+      if (cfg.pausarFuera && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (e) {
+            enVista = e.isIntersecting;
+            if (enVista) arrancar();
+            else detener();
+          });
+        }, { threshold: 0 }).observe(canvas);
+      }
+
+      return { detener: detener, arrancar: arrancar };
+    }
+
+    // toda la página
+    crearCampo(document.getElementById('bg-nodes'), {
+      color: '108,114,144', acento: '108,114,144',
+      alfaLinea: 0.55, alfaPunto: 0.8, speed: 0.38,
+      densidad: 26000, min: 14, max: 80
+    });
+
+    // bloque negro de Banco de Empresas
+    crearCampo(document.getElementById('banco-nodes'), {
+      color: '255,255,255', acento: '238,137,54',
+      alfaLinea: 0.18, alfaPunto: 0.55, speed: 0.34,
+      densidad: 20000, min: 12, max: 42, pausarFuera: true
+    });
+  })();
+</script>
+
+<!-- Vista completa de máquinas (ocupa la pantalla) -->
+<div class="maquinas-overlay" id="panel-maquinas" role="dialog" aria-modal="true" aria-labelledby="mp-titulo" hidden>
+  <div class="mp-shell" role="document">
+    <div class="mp-head">
+      <h2 id="mp-titulo">Máquinas del laboratorio</h2>
+      <button type="button" class="mp-close" id="mp-cerrar" aria-label="Cerrar">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div class="mp-tabs" role="tablist" aria-label="Máquinas del laboratorio"></div>
+    <div class="mp-content" id="mp-tabpanel" role="tabpanel" tabindex="0"></div>
+  </div>
+</div>
+<script src="js/maquinas.js" defer></script>
+<script>
+  /* Aparición del hero con decodificación 0/1, justo después de la intro */
+  (function () {
+    var hero = document.querySelector('.hero');
+    var h1 = hero && hero.querySelector('h1');
+    if (!hero || !h1) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var texto = h1.textContent;
+    var spans = [];
+    var empezado = false;
+
+    function preparar() {
+      h1.textContent = '';
+      for (var i = 0; i < texto.length; i++) {
+        var s = document.createElement('span');
+        s.textContent = texto[i];
+        spans.push(s);
+        h1.appendChild(s);
+      }
+    }
+
+    function decodificar() {
+      var n = spans.length;
+      var inicio = null;
+      var ultimo = 0;
+      var DURACION = 1150;
+
+      function frame(now) {
+        if (inicio === null) inicio = now;
+        var p = Math.min(1, (now - inicio) / DURACION);
+
+        if (now - ultimo > 45 || p === 1) {
+          ultimo = now;
+          var revelados = Math.floor(p * n);
+          for (var i = 0; i < n; i++) {
+            var c = texto[i];
+            if (c === ' ') continue;
+            if (i < revelados) {
+              spans[i].textContent = c;
+              spans[i].className = '';
+            } else {
+              spans[i].textContent = Math.random() < 0.5 ? '0' : '1';
+              spans[i].className = 'bin';
+            }
+          }
+        }
+
+        if (p < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          h1.textContent = texto;
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    function arrancar() {
+      if (empezado) return;
+      empezado = true;
+      hero.classList.add('animando');
+      preparar();
+      decodificar();
+    }
+
+    if (document.getElementById('intro')) {
+      document.addEventListener('cip:intro-fin', arrancar, { once: true });
+    } else {
+      arrancar();
+    }
+  })();
+</script>
+<script>
+  /* La barra aparece 1.5 s después de la intro, subiendo con una onda */
+  (function () {
+    var nav = document.querySelector('header.main-nav');
+    if (!nav) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!document.documentElement.classList.contains('nav-oculta')) return;
+
+    var fila = nav.querySelector('.nav-row');
+    var piezas = fila ? Array.prototype.slice.call(fila.children) : [];
+    var enlaces = fila ? Array.prototype.slice.call(fila.querySelectorAll('nav.links a')) : [];
+
+    function aplicarOnda() {
+      var orden = 0;
+      piezas.forEach(function (el) {
+        if (el.querySelector && el.querySelector('nav.links')) return; // los enlaces van aparte
+        el.classList.add('nav-ola');
+        el.style.animationDelay = (orden++ * 60) + 'ms';
+      });
+      enlaces.forEach(function (a) {
+        a.classList.add('nav-ola');
+        a.style.animationDelay = (orden++ * 60) + 'ms';
+      });
+
+      setTimeout(function () {
+        piezas.forEach(function (el) { el.classList.remove('nav-ola'); el.style.animationDelay = ''; });
+        enlaces.forEach(function (a) { a.classList.remove('nav-ola'); a.style.animationDelay = ''; });
+      }, 1800);
+    }
+
+    function revelar() {
+      // primero dejamos los elementos en opacity 0, así no parpadean al aparecer
+      aplicarOnda();
+
+      document.documentElement.classList.remove('nav-oculta');
+
+      var alto = nav.offsetHeight;
+      nav.style.height = '0px';
+      nav.style.overflow = 'hidden';
+      void nav.offsetHeight;
+      nav.style.transition = 'height .55s cubic-bezier(.3,.8,.3,1)';
+
+      requestAnimationFrame(function () {
+        nav.style.height = alto + 'px';
+      });
+
+      var limpiado = false;
+      function limpiar() {
+        if (limpiado) return;
+        limpiado = true;
+        nav.style.height = '';
+        nav.style.overflow = '';
+        nav.style.transition = '';
+      }
+
+      nav.addEventListener('transitionend', function (e) {
+        if (e.propertyName === 'height') limpiar();
+      });
+      setTimeout(limpiar, 720);   // red de seguridad
+    }
+
+    if (document.getElementById('intro')) {
+      document.addEventListener('cip:intro-fin', function () {
+        setTimeout(revelar, 1500);
+      }, { once: true });
+    } else {
+      setTimeout(revelar, 1500);
+    }
+  })();
+</script>
+<script>
+  /* Aparición de bloques al hacer scroll, con giro tipo rodillo */
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var SELECTOR = '.section-head, .card, .espacio-card, .pillar, .step, .banco-inner > *, .footer-grid > *';
+
+    var direccion = 'abajo';
+    var ultimoY = window.scrollY;
+    var empezado = false;
+
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (Math.abs(y - ultimoY) > 4) {
+        direccion = y > ultimoY ? 'abajo' : 'arriba';
+        ultimoY = y;
+      }
+    }, { passive: true });
+
+    function arrancar() {
+      if (empezado) return;
+      empezado = true;
+
+      var nodos = Array.prototype.slice.call(document.querySelectorAll(SELECTOR));
+      if (!nodos.length) return;
+
+      var observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          var el = e.target;
+
+          if (e.isIntersecting && e.intersectionRatio > 0.12) {
+            el.classList.toggle('desde-arriba', direccion === 'arriba');
+            var hermanos = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+            el.style.transitionDelay = Math.min(hermanos, 5) * 70 + 'ms';
+            el.classList.add('vista');
+          } else if (!e.isIntersecting) {
+            el.style.transitionDelay = '0ms';
+            el.classList.remove('vista');
+          }
+        });
+      }, { threshold: [0, 0.12, 0.4] });
+
+      nodos.forEach(function (el) {
+        el.setAttribute('data-anim', '');
+        observador.observe(el);
+      });
+    }
+
+    if (document.getElementById('intro')) {
+      document.addEventListener('cip:intro-fin', arrancar, { once: true });
+    } else {
+      arrancar();
+    }
+  })();
+</script>
+
+<!-- Botón flotante de correo -->
+<a class="fab-correo" href="mailto:cip.sucre@gobsucre.gov.co?subject=Reserva%20de%20espacios%20-%20CIP%20Sucre" target="_blank" rel="noopener" aria-label="Escribir al correo para reservar un espacio (se abre en una pestaña nueva)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+    <path d="M2 7l10 6 10-6"></path>
+  </svg>
+</a>
 </body>
 </html>

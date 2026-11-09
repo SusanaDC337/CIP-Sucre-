@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+.vercel/
+.netlify/
+assets/img/_orig/
+.DS_Store
+
+# Artefactos de build duplicados
+sitio_web.zip
+
+# Config local de memoria
+.engram/config.json
+
+# Override local con las URLs firmadas (nunca versionar)
+config.local.js

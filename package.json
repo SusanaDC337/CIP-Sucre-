@@ -1,0 +1,9 @@
+{
+  "name": "cip-sucre-sitio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio del CIP Sucre: landing institucional y agenda de espacios",
+  "engines": {
+    "node": ">=18"
+  }
+}
