@@ -10,16 +10,14 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/img/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-<!-- Fuentes externas: Montserrat para títulos, Open Sans para cuerpo, Inter y Baloo 2 para el formulario -->
+<!-- Tipografías del manual de imagen: Montserrat (principal) y Century Gothic (secundaria) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Hoja de estilos externa (extraída del bloque <style> original) -->
 <link rel="stylesheet" href="css/reserva.css">
 </head>
@@ -98,7 +96,7 @@
       </div>
       <div class="room-card">
         <div class="room-header">
-          <h3>Auditoria 4-1</h3>
+          <h3>Auditoría 4-1</h3>
           <span class="room-type">Auditorio</span>
         </div>
         <p class="room-capacity">Capacidad: por confirmar</p>
@@ -107,7 +105,7 @@
       </div>
       <div class="room-card">
         <div class="room-header">
-          <h3>Auditoria 4-2</h3>
+          <h3>Auditoría 4-2</h3>
           <span class="room-type">Auditorio</span>
         </div>
         <p class="room-capacity">Capacidad: por confirmar</p>
@@ -129,7 +127,7 @@
           <span class="room-type">Coworking</span>
         </div>
         <p class="room-capacity">Capacidad: por confirmar</p>
-        <p class="room-note">Coworking Empresarial</p>
+        <p class="room-note">Planta baja</p>
         <div class="room-status status-libre" title="Libre">Libre</div>
       </div>
     </div>
@@ -143,14 +141,14 @@
     <section class="solicitar-cupo">
       <div class="card">
         <h2>Solicitar un cupo</h2>
-        <p class="card-subtitle">Completa el formulario con el espacio, fecha y horario que necesitas. Tu solicitud queda registrada como Reservado hasta que el equipo la revise.</p>
+        <p class="card-subtitle">Complete el formulario con el espacio, fecha y horario que necesita. Su solicitud queda registrada como Reservado hasta que el equipo la revise.</p>
         <form id="reserva-form">
           <div class="form-row">
             <div class="form-group">
               <label for="tipo-solicitud">Tipo de solicitud <span class="required">*</span></label>
               <select id="tipo-solicitud" name="tipo-solicitud" required aria-required="true">
                 <option value="">Seleccione el tipo</option>
-                <option value="Uso interno de gobernación">Uso interno de gobernación</option>
+                <option value="Uso interno de gobernación">Uso interno de Gobernación</option>
                 <option value="Reserva para empresa">Reserva para empresa</option>
                 <option value="Reserva para emprendedor">Reserva para emprendedor</option>
               </select>
@@ -163,8 +161,8 @@
                 <option value="">Seleccione un espacio</option>
                 <option value="Sala de Junta Principal (capacidad por confirmar)">Sala de Junta Principal (capacidad por confirmar)</option>
                 <option value="Auditorio Corcovado (capacidad por confirmar)">Auditorio Corcovado (capacidad por confirmar)</option>
-                <option value="Auditoria 4-1 (capacidad por confirmar)">Auditoria 4-1 (capacidad por confirmar)</option>
-                <option value="Auditoria 4-2 (capacidad por confirmar)">Auditoria 4-2 (capacidad por confirmar)</option>
+                <option value="Auditoria 4-1 (capacidad por confirmar)">Auditoría 4-1 (capacidad por confirmar)</option>
+                <option value="Auditoria 4-2 (capacidad por confirmar)">Auditoría 4-2 (capacidad por confirmar)</option>
                 <option value="Coworking Ejecutivo (10 personas)">Coworking Ejecutivo (10 personas)</option>
                 <option value="Coworking Empresarial (capacidad por confirmar)">Coworking Empresarial (capacidad por confirmar)</option>
                 <option value="Coworking Pequeño (4 personas)">Coworking Pequeño (4 personas)</option>
@@ -257,10 +255,6 @@
 <!-- FOOTER / CONTACTO -->
 <footer id="contacto">
   <div class="wrap">
-    <div class="footer-institucional">
-      <img src="assets/img/oficina-lockup-2.png" alt="Gobernación de Sucre — Oficina de Innovación, Tecnología y Competitividad">
-      <span>Portal institucional del Centro de Innovación y Productividad</span>
-    </div>
     <div class="footer-grid">
       <div>
         <h4>CIP Sucre</h4>
@@ -535,7 +529,7 @@
         .replace(/\s*-\s*Completo\s*$/i, '')
         .replace(/\s*-\s*Puesto\s+\d+\s*$/i, '')
         .replace(/\s*\([^)]*\)\s*$/i, '')
-        .replace(/\bAuditoria\s+(\d+)\s*[-–]\s*(\d+)\b/i, 'Auditorio $1$2')
+        .replace(/\bAuditor[ií]a\s+(\d+)\s*[-–]\s*(\d+)\b/i, 'Auditorio $1$2')
         .trim();
     }
     function esPuesto(n) {

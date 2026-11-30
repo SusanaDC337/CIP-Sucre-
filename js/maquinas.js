@@ -30,6 +30,7 @@
   var abierta = null;
   var seccionEnVista = false;
   var temporizadorCierre = null;
+  var timerSlides = null;
 
   /* ---------- datos ---------- */
 
@@ -118,6 +119,8 @@
   function cerrar() {
     if (!abierta) return;
 
+    detenerSlideshow();
+
     var origen = abierta;
     abierta = null;
 
@@ -159,6 +162,45 @@
     return img;
   }
 
+  /* ---------- galería alternada: foto de catálogo + fotos reales ---------- */
+
+  function detenerSlideshow() {
+    if (timerSlides !== null) {
+      clearInterval(timerSlides);
+      timerSlides = null;
+    }
+  }
+
+  function iniciarSlideshow(capas) {
+    detenerSlideshow();
+    if (reduce.matches || capas.length < 2) return;
+
+    var actual = 0;
+    timerSlides = setInterval(function () {
+      if (!abierta) { detenerSlideshow(); return; }
+      capas[actual].classList.remove('is-activa');
+      actual = (actual + 1) % capas.length;
+      capas[actual].classList.add('is-activa');
+    }, 3000);
+  }
+
+  function crearSlideshow(principal, reales) {
+    var caja = document.createElement('div');
+    caja.className = 'mp-foto mp-slideshow';
+
+    var capas = [principal].concat(reales).map(function (im, i) {
+      var img = crearImagen(im);
+      img.classList.add('mp-slide');
+      img.loading = 'eager';
+      if (i === 0) img.classList.add('is-activa');
+      caja.appendChild(img);
+      return img;
+    });
+
+    iniciarSlideshow(capas);
+    return caja;
+  }
+
   function bloqueLista(titulo, items) {
     var bloque = document.createElement('div');
     bloque.className = 'mp-bloque';
@@ -188,9 +230,12 @@
   }
 
   function renderMaquina(maquina) {
+    detenerSlideshow();
+
     var imagenes = maquina.imagenes || [];
     var principal = imagenes.filter(function (i) { return i.tipo === 'maquina'; })[0];
-    var extras = imagenes.filter(function (i) { return i.tipo !== 'maquina'; });
+    var reales = imagenes.filter(function (i) { return i.tipo === 'real'; });
+    var extras = imagenes.filter(function (i) { return i.tipo !== 'maquina' && i.tipo !== 'real'; });
 
     contenido.textContent = '';
     contenido.setAttribute('aria-labelledby', 'mp-tab-' + maquina.id);
@@ -212,10 +257,14 @@
     fila.className = 'mp-grid';
 
     if (principal) {
-      var foto = document.createElement('div');
-      foto.className = 'mp-foto';
-      foto.appendChild(crearImagen(principal));
-      fila.appendChild(foto);
+      if (reales.length) {
+        fila.appendChild(crearSlideshow(principal, reales));
+      } else {
+        var foto = document.createElement('div');
+        foto.className = 'mp-foto';
+        foto.appendChild(crearImagen(principal));
+        fila.appendChild(foto);
+      }
     } else {
       fila.className += ' mp-grid--simple';
     }

@@ -11,10 +11,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cip-navy:#C25A12;
+    --cip-navy:#373E72;
     --cip-magenta:#B4298A;
     --cip-green:#2BBE2B;
     --cip-orange:#EE8936;
@@ -26,6 +26,7 @@
     --gob-gris:#5A595D;
     --gob-gris-claro:#DFE0E1;
     --bg:#FFFFFF;
+    --pie-fondo:#161829;
     --ink:var(--gob-negro);
     --muted:var(--gob-gris);
   }
@@ -33,7 +34,7 @@
   html{scroll-behavior:smooth;scrollbar-gutter:stable;}
   body{
     margin:0;
-    font-family:'Open Sans', sans-serif;
+    font-family:'Century Gothic','CenturyGothic','Poppins',sans-serif;
     color:var(--ink);
     background:var(--bg);
     line-height:1.6;
@@ -72,8 +73,8 @@
     width:56px;
     height:56px;
     border-radius:50%;
-    background:var(--cip-navy);
-    color:#fff;
+    background:var(--cip-orange);
+    color:#1a1a1a;
     display:grid;
     place-items:center;
     text-decoration:none;
@@ -83,9 +84,9 @@
   .fab-correo:hover{
     transform:translateY(-3px);
     box-shadow:0 16px 30px rgba(0,0,0,.28);
-    background:#9E470D;
+    background:#D97A28;
   }
-  .fab-correo:focus-visible{outline:3px solid var(--cip-orange);outline-offset:3px;}
+  .fab-correo:focus-visible{outline:3px solid var(--cip-navy);outline-offset:3px;}
   .fab-correo svg{width:26px;height:26px;display:block;}
 
   @media (max-width:620px){
@@ -293,7 +294,7 @@
   nav.links a{font-family:'Montserrat';font-weight:600;font-size:.9rem;color:var(--ink);}
   nav.links a:hover{color:var(--cip-navy);}
   .nav-cta{font-family:'Montserrat';font-weight:700;font-size:.85rem;background:var(--cip-navy);color:#fff;padding:11px 20px;border-radius:6px;}
-  .nav-cta:hover{background:#9E470D;}
+  .nav-cta:hover{background:#2b3159;}
   /* "Reserva" como botón naranja dentro de los enlaces */
   nav.links a.nav-btn-reserva{
     background:var(--cip-navy);
@@ -303,7 +304,7 @@
     font-weight:700;
     font-size:.85rem;
   }
-  nav.links a.nav-btn-reserva:hover{background:#9E470D;color:#fff;}
+  nav.links a.nav-btn-reserva:hover{background:#2b3159;color:#fff;}
   .nav-row{position:relative;}
   .nav-toggle{
     display:none;
@@ -394,7 +395,7 @@
   .servicios{background:rgba(223,224,225,.45);}
   /* acentos propios por sección (el resto del sitio sigue en naranja) */
   #servicios{--sec:#373E72;--sec-suave:#E9EBF4;}   /* azul marino */
-  #espacios{--sec:#8B0E1E;--sec-suave:#F7E8EA;}    /* rojo carmesí */
+  #espacios{--sec:var(--cip-orange);--sec-suave:#FDEEDF;}    /* naranja del manual */
   #servicios .eyebrow,
   #espacios .eyebrow{color:var(--sec);}
   #servicios .section-head h2,
@@ -500,9 +501,9 @@
 
   /* vista de máquinas a pantalla completa */
   .maquinas-overlay{
-    --mp-acento:#8B0E1E;      /* carmesí oscuro: botones y puntos */
+    --mp-acento:#C25A12;      /* naranja oscuro: botones y puntos (legible con texto blanco) */
     --mp-texto:#121212;       /* negro para títulos y textos */
-    --mp-acento-suave:rgba(139,14,30,.22);
+    --mp-acento-suave:rgba(194,90,18,.18);
     position:fixed;
     inset:0;
     z-index:120;
@@ -663,6 +664,21 @@
     min-height:200px;
   }
   .mp-foto img{max-width:100%;height:auto;max-height:420px;object-fit:contain;}
+  /* galería que alterna la foto de catálogo con las fotos reales */
+  .mp-foto.mp-slideshow{display:grid;place-items:center;}
+  .mp-slide{
+    grid-area:1/1;
+    max-width:100%;
+    height:auto;
+    max-height:420px;
+    object-fit:contain;
+    opacity:0;
+    transition:opacity .8s ease;
+  }
+  .mp-slide.is-activa{opacity:1;}
+  @media (prefers-reduced-motion: reduce){
+    .mp-slide{transition:none;}
+  }
   .mp-titulo{font-size:1.35rem;color:var(--mp-texto);margin:0 0 4px;}
   .mp-sub--arriba{margin:0 0 22px;}
   .mp-sub{color:var(--muted);font-size:.92rem;margin:0 0 18px;}
@@ -743,8 +759,8 @@
 
   /* Cómo funciona */
   .como-funciona{
-    --cf-fondo:#4B2A70;      /* violeta */
-    --cf-texto:#DCD2EC;
+    --cf-fondo:#373E72;      /* azul marino del manual */
+    --cf-texto:#D9DCEE;
     --cf-acento:#C9B6EA;
     background:var(--cf-fondo);
     color:#fff;
@@ -766,10 +782,11 @@
 
   /* Banco de empresas */
   .banco{
-    background:var(--gob-negro);
+    background:var(--cip-navy);
     color:#fff;
     position:relative;
     overflow:hidden;
+    border-top:1px solid rgba(255,255,255,.12);
   }
   .banco-nodes{
     position:absolute;
@@ -783,8 +800,6 @@
   .banco-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
   .banco h2{font-size:clamp(1.6rem,3vw,2.1rem);color:#fff;font-weight:900;}
   .banco p.lead{font-size:1.05rem;color:#EDEDED;max-width:460px;}
-  .banco .btn-primary{background:var(--cip-navy);color:#fff;}
-  .banco .btn-primary:hover{background:#9E470D;}
   .form-card{
     background:#fff;border-radius:10px;padding:32px;
     box-shadow:0 12px 32px rgba(0,0,0,.12);
@@ -796,7 +811,7 @@
   .qr-block p{margin:0;font-size:.8rem;color:var(--muted);}
 
   /* Aliado institucional */
-  .aliado{background:var(--gob-negro);color:#fff;padding:44px 0;}
+  .aliado{background:var(--pie-fondo);color:#fff;padding:44px 0;}
   .aliado .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
   .aliado img{height:38px;width:auto;}
   .aliado .caption{font-family:'Montserrat';font-weight:700;font-size:.9rem;letter-spacing:.02em;color:#EDEDED;}
@@ -804,14 +819,7 @@
   .aliado-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
 
   /* Footer */
-  footer{background:#150C05;color:#E0C4A8;padding:56px 0 28px;}
-  .footer-institucional{
-    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-    padding-bottom:26px;margin-bottom:34px;
-    border-bottom:1px solid rgba(255,255,255,.1);
-  }
-  .footer-institucional img{height:34px;width:auto;}
-  .footer-institucional span{font-size:.78rem;color:#E0C4A8;font-weight:600;}
+  footer{background:var(--pie-fondo);color:#E0C4A8;padding:56px 0 28px;}
   .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px;}
   footer h4{color:#fff;font-size:.9rem;margin-bottom:14px;}
   footer p, footer a{font-size:.85rem;color:#E0C4A8;}
@@ -1018,7 +1026,7 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Qué ofrecemos</span>
-      <h2>Acompañamiento estratégico y capacidad técnica, en un solo lugar</h2>
+      <h2>Acompañamiento estratégico y capacidad técnica, en un solo lugar.</h2>
       <p>El CIP asesora y, además, pone a disposición espacios y equipos para que empresas y emprendedores prototipen, creen y validen sus soluciones antes de escalar.</p>
     </div>
 
@@ -1097,7 +1105,7 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Espacios del CIP</span>
-      <h2>Infraestructura disponible para empresas y emprendedores</h2>
+      <h2>Infraestructura disponible para empresas y emprendedores.</h2>
       <p>Estos son los espacios físicos del CIP Sucre, disponibles para el trabajo diario de empresas y emprendedores del departamento.</p>
     <p class="espacio-note">Para conocer o reservar un espacio, use la <a href="reserva.html">Agenda</a> o escriba al correo institucional del CIP en la sección de contacto.</p>
     </div>
@@ -1114,7 +1122,7 @@
       </button>
       <div class="espacio-card con-foto">
         <img class="espacio-foto" src="assets/img/infraestructura/coworking.jpg" alt="Personas trabajando en el coworking del CIP Sucre" loading="lazy">
-        <h4>Coworking</h4><p>Puestos de trabajo compartido</p>
+        <h4>Coworking</h4><p>Puestos de trabajo compartidos</p>
       </div>
       <div class="espacio-card con-foto">
         <img class="espacio-foto" src="assets/img/infraestructura/laboratorio-digital.jpg" alt="Laboratorio de negocios digitales del CIP Sucre" loading="lazy">
@@ -1133,10 +1141,10 @@
         <h4>Auditorio y espacios de formación</h4><p>Capacitaciones y encuentros</p>
       </div>
       <div class="burbuja-maquinas" id="burbuja-maquinas" data-destino="0" role="status" hidden>
-        Click para ver las máquinas
+        Clic para ver las máquinas
       </div>
       <div class="burbuja-maquinas" id="burbuja-maquinas-2" data-destino="1" aria-hidden="true" hidden>
-        Click para ver las máquinas
+        Clic para ver las máquinas
       </div>
     </div>
   </div>
@@ -1199,10 +1207,6 @@
 <!-- FOOTER / CONTACTO -->
 <footer id="contacto">
   <div class="wrap">
-    <div class="footer-institucional">
-      <img src="assets/img/oficina-lockup-2.png" alt="Gobernación de Sucre — Oficina de Innovación, Tecnología y Competitividad">
-      <span>Portal institucional del Centro de Innovación y Productividad</span>
-    </div>
     <div class="footer-grid">
       <div>
         <h4>CIP Sucre</h4>
@@ -1379,7 +1383,7 @@
       densidad: 26000, min: 14, max: 80
     });
 
-    // bloque negro de Banco de Empresas
+    // bloque azul marino de Banco de Empresas
     crearCampo(document.getElementById('banco-nodes'), {
       color: '255,255,255', acento: '238,137,54',
       alfaLinea: 0.18, alfaPunto: 0.55, speed: 0.34,

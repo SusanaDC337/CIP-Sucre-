@@ -15,3 +15,7 @@ sitio_web.zip
 
 # Override local con las URLs firmadas (nunca versionar)
 config.local.js
+
+# Artefactos locales (no se publican)
+Innovacion.zip
+ascends/real-imagens */
