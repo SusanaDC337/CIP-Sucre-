@@ -21,6 +21,8 @@ navegador**. Viven únicamente como variables de entorno del proxy.
 |---|---|
 | `DATOS_ENDPOINT` | Flujo GET que devuelve las reservas |
 | `RESERVA_ENDPOINT` | Flujo POST que registra una reserva |
+| `ASISTENCIA_ENDPOINT` | Flujo GET con los indicadores de personas atendidas |
+| `EMPRESAS_ENDPOINT` | Flujo GET con el registro empresarial del CIP |
 | `ALLOWED_ORIGINS` | Orígenes autorizados por CORS, separados por coma |
 | `RATE_LIMIT_PER_MIN` | Límite por IP y por minuto (por defecto 20) |
 
@@ -80,6 +82,37 @@ El proxy descarta filas vacías, registros no confirmados, reservas pasadas y
 duplicados exactos.
 
 `POST /api/reserva` → `{ "success": true }` o `{ "success": false, "mensaje": "..." }`.
+
+`GET /api/asistencia` → indicadores del contador público:
+
+```json
+{
+  "personas": 419,
+  "atenciones": 596,
+  "eventos": 81,
+  "sinIdentificacion": 14,
+  "actualizado": "2026-12-02T20:14:41.4843509Z"
+}
+```
+
+`GET /api/empresas` → directorio del registro empresarial:
+
+```json
+{
+  "total": 25,
+  "organizaciones": [
+    {
+      "codigo": "ORG - 2026 - 001",
+      "nombre": "ALLCOM: Ideas de Conectan Territorios",
+      "tipo_usuario": "Empresa",
+      "sector": "Servicios",
+      "municipio": "Sincelejo (Capital)",
+      "fecha_registro": "7/29/2026"
+    }
+  ],
+  "actualizado": "2026-12-02T21:20:40.156Z"
+}
+```
 
 Campos: `tipo_solicitud`, `espacio`, `personas`, `fecha`, `horaInicio`,
 `horaFin`, `nombreEmpresa`, `correo`, `objetivo`.

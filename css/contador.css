@@ -1,0 +1,133 @@
+/* Contador público de personas atendidas en el CIP */
+.cip-contador {
+  position: fixed;
+  right: 22px;
+  bottom: 92px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  max-width: 285px;
+  padding: 11px 16px 11px 13px;
+  border: 1px solid rgba(55, 62, 114, .16);
+  border-left: 5px solid var(--cip-orange);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .96);
+  color: var(--cip-navy);
+  box-shadow: 0 14px 34px rgba(22, 24, 41, .18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: 'Montserrat', 'Century Gothic', 'Poppins', sans-serif;
+  pointer-events: none;
+  user-select: none;
+  animation: cipContadorIn .45s cubic-bezier(.2, .8, .3, 1) both;
+}
+
+.cip-contador[hidden] {
+  display: none;
+}
+
+.cip-contador__body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cip-contador__num {
+  display: block;
+  color: var(--cip-navy);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.04em;
+}
+
+.cip-contador__label {
+  display: block;
+  color: var(--cip-navy);
+  font-size: .68rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.cip-contador__sub {
+  display: block;
+  overflow: hidden;
+  color: var(--gob-gris);
+  font-size: .66rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cip-contador__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gob-verde);
+  box-shadow: 0 0 0 4px rgba(16, 157, 57, .14);
+}
+
+.cip-contador--empresas .cip-contador__dot {
+  background: var(--cip-orange);
+  box-shadow: 0 0 0 4px rgba(0,184,212, .16);
+}
+
+@keyframes cipContadorIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .cip-contador {
+    right: 16px;
+    bottom: 80px;
+    max-width: calc(100vw - 32px);
+    gap: 8px;
+    padding: 9px 12px 9px 11px;
+    border-radius: 14px;
+  }
+
+  .cip-contador__num {
+    font-size: 1.6rem;
+  }
+
+  .cip-contador__label {
+    font-size: .6rem;
+    letter-spacing: .05em;
+  }
+
+  .cip-contador__sub {
+    font-size: .58rem;
+  }
+}
+
+.cip-contador--empresas {
+  right: 22px;
+  left: auto;
+  bottom: 186px;
+}
+
+@media (max-width: 620px) {
+  .cip-contador--empresas {
+    right: 16px;
+    left: auto;
+    bottom: 174px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cip-contador {
+    animation: none;
+  }
+}

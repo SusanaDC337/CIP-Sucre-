@@ -21,20 +21,6 @@
           "ancho": 1094,
           "alto": 733,
           "alt": "Impresora 3D Tronxy Veho 600 con estructura cúbica negra y pantalla táctil, imprimiendo un castillo azul; alrededor hay piezas impresas: casco rojo de Iron Man, jarrón negro en espiral, figura amarilla, barco, engranajes, jarrón blanco calado, organizador gris, maceta, soporte de celular y un león low-poly de colores."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/impresora-3d-tronxy-veho-600-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Impresora 3D Tronxy Veho 600 instalada en el laboratorio del CIP Sucre."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/impresora-3d-tronxy-veho-600-02.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Vista lateral de la impresora 3D Tronxy Veho 600 en el laboratorio."
         }
       ],
       "nota_revision": "El título dice \"Veho 600\" y el texto \"Veho 600 Pro\". Confirmar el nombre correcto."
@@ -97,13 +83,6 @@
           "ancho": 716,
           "alto": 484,
           "alt": "Fotografías impresas apiladas: una montaña con cielo, una iglesia amarilla con palmeras y un guacamayo rojo."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/impresora-gran-formato-hp-designjet-t850-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Impresora de gran formato HP DesignJet T850 sobre su soporte."
         }
       ],
       "nota_revision": "El PDF dice \"36 cm hasta máximo de 90 cm (36 pulgadas)\": 36 pulgadas son unos 91 cm. Corregido en el subtítulo."
@@ -136,27 +115,6 @@
           "ancho": 533,
           "alto": 343,
           "alt": "Productos sublimados: camiseta con guacamayo, cojín con perro, gorra, tazas, termo, mousepad, funda de celular, llaveros, libreta y fotos familiares y de playa."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/plotter-sublimacion-epson-surecolor-f6470-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Plotter de sublimación Epson SureColor F6470 en el laboratorio."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/plotter-sublimacion-epson-surecolor-f6470-02.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Epson SureColor F6470 de frente, con la tapa y el panel de tintas visibles."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/plotter-sublimacion-epson-surecolor-f6470-03.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Detalle del Epson SureColor F6470 y su sistema de tintas."
         }
       ],
       "nota_revision": "El peso queda cortado en \"133\" sin unidad (¿kg?). Confirmar."
@@ -192,13 +150,6 @@
           "ancho": 559,
           "alto": 334,
           "alt": "Rollos de vinilo de colores: blanco, negro, rojo, naranja, amarillo, verde, azul, rosa, morado, dorado y plateado."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/plotter-corte-vinilo-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Plotter de corte de vinilo con un pliego de prueba colgado."
         }
       ]
     },
@@ -226,13 +177,6 @@
           "ancho": 1200,
           "alto": 799,
           "alt": "Collage de productos personalizados con tampografía (bolígrafos, encendedores, manillas de silicona, tazas, llaveros, posavasos) junto a la máquina."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/impresora-tampografica-zonesun-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Impresora tampográfica con su panel de control y brazo de tampón."
         }
       ],
       "nota_revision": "La imagen \"trabajos\" es un collage que incluye la máquina al centro."
@@ -261,13 +205,6 @@
           "ancho": 1102,
           "alto": 436,
           "alt": "Piezas cortadas y grabadas: letras 3D doradas, llaveros metálicos y de madera, billetera de cuero grabada, placas \"CUARTO DE ASEO\" y \"SALA DE ESPERA\", posavasos y marcos calados con hojas."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/laser-130x250-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Máquina láser de corte y grabado de 130 × 250 cm en el laboratorio."
         }
       ],
       "nota_revision": "Es la única máquina sin lista de características en el PDF; solo tiene área y materiales."
@@ -299,13 +236,6 @@
           "ancho": 1200,
           "alto": 505,
           "alt": "Piezas grabadas: topper dorado \"Feliz Cumpleaños\", copo de nieve de madera, aretes, tarjeta de presentación \"TU MARCA\", bolígrafo con nombre y posavasos \"Mamá\"."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/laser-akj6040-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Láser AccTek AKJ6040 de frente."
         }
       ]
     },
@@ -336,20 +266,6 @@
           "ancho": 1200,
           "alto": 496,
           "alt": "Piezas cortadas: panel de MDF con huecos hexagonales, casa de madera, letras 3D \"HOLA\", placa acrílica \"ABIERTO\" y tabla de madera con grabado circular."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/laser-akj1390-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Láser AccTek AKJ1390 de frente, con el panel de control a la derecha."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/laser-akj1390-02.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Láser AccTek AKJ1390 de perfil en el laboratorio."
         }
       ]
     },
@@ -378,13 +294,6 @@
           "ancho": 1139,
           "alto": 380,
           "alt": "Colección de trabajos en madera: relojes, mandalas, león, letreros \"Familia\", \"Bienvenidos\", \"Harley Davidson\", \"Coffee\", paneles calados, organizadores, posavasos, soporte de celular, tabla de cocina y placa acrílica."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/router-cnc-6090-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Router CNC 6090 dentro de su cabina de puertas azules."
         }
       ],
       "nota_revision": "En el PDF dice \"TRBAJOS\" (falta la A). Corregido."
@@ -414,13 +323,6 @@
           "ancho": 612,
           "alto": 741,
           "alt": "Tableros, listones, cortes a inglete en esquinas, estante abierto y cajón de madera."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/sierra-mesa-dewalt-dwe7470-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Sierra de mesa DEWALT DWE7470 montada sobre el banco de trabajo."
         }
       ],
       "nota_revision": "PROPUESTA MÍA: el PDF repetía aquí el texto de la fresadora Wegstr (PCBs, joyería). Revisar y ajustar."
@@ -450,13 +352,6 @@
           "ancho": 518,
           "alto": 534,
           "alt": "Marcos, molduras, zócalos, listones y perfiles de madera, plástico y aluminio cortados a inglete y en serie."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/sierra-ingleteadora-stanley-sm16-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Sierra ingleteadora compuesta Stanley SM16 sobre la mesa."
         }
       ]
     },
@@ -485,13 +380,6 @@
           "ancho": 487,
           "alto": 716,
           "alt": "Antes y después de herramientas restauradas: brocas, formones, tijeras, ángulo metálico, tornillo y tuerca, engranajes y cuchilla de cepillo, de oxidados a pulidos."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/esmeril-banco-bauker-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Esmeril de banco Bauker con protectores de disco."
         }
       ]
     },
@@ -520,13 +408,6 @@
           "ancho": 502,
           "alto": 739,
           "alt": "Perforaciones en metal, madera, acrílico y plástico, con brocas y avellanadores."
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/taladro-columna-discover-01.webp",
-          "ancho": 960,
-          "alto": 1280,
-          "alt": "Taladro de columna DISCOVER en el laboratorio."
         }
       ]
     },
@@ -551,13 +432,6 @@
           "ancho": 1007,
           "alto": 962,
           "alt": "Impresora 3D Creality Ender-5 Max negra de estructura cúbica con pantalla táctil y carrete de filamento verde"
-        },
-        {
-          "tipo": "real",
-          "archivo": "assets/img/maquinas/real/impresora-3d-creality-ender-5-max-01.webp",
-          "ancho": 1280,
-          "alto": 960,
-          "alt": "Impresora 3D Creality Ender-5 Max en el laboratorio del CIP Sucre."
         }
       ]
     }

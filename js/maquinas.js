@@ -233,8 +233,9 @@
     detenerSlideshow();
 
     var imagenes = maquina.imagenes || [];
-    var principal = imagenes.filter(function (i) { return i.tipo === 'maquina'; })[0];
-    var reales = imagenes.filter(function (i) { return i.tipo === 'real'; });
+    var principal = imagenes.filter(function (i) { return i.tipo === 'maquina'; })[0]
+      || imagenes.filter(function (i) { return i && i.archivo; })[0];
+    // complementos recortados: muestras de trabajos, detalles, rollos, etc.
     var extras = imagenes.filter(function (i) { return i.tipo !== 'maquina' && i.tipo !== 'real'; });
 
     contenido.textContent = '';
@@ -257,14 +258,10 @@
     fila.className = 'mp-grid';
 
     if (principal) {
-      if (reales.length) {
-        fila.appendChild(crearSlideshow(principal, reales));
-      } else {
-        var foto = document.createElement('div');
-        foto.className = 'mp-foto';
-        foto.appendChild(crearImagen(principal));
-        fila.appendChild(foto);
-      }
+      var foto = document.createElement('div');
+      foto.className = 'mp-foto';
+      foto.appendChild(crearImagen(principal));
+      fila.appendChild(foto);
     } else {
       fila.className += ' mp-grid--simple';
     }

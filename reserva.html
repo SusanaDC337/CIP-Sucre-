@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Hoja de estilos externa (extraída del bloque <style> original) -->
 <link rel="stylesheet" href="css/reserva.css">
+<link rel="stylesheet" href="css/contador.css">
 </head>
 <body>
 
@@ -45,13 +46,13 @@
 <!-- Sección hero principal con gradiente -->
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow" style="color:var(--lavender)">RESERVA DE ESPACIOS · CIP SUCRE</span>
+    <span class="eyebrow" style="color:var(--gob-gris-claro)">RESERVA DE ESPACIOS · CIP SUCRE</span>
     <p class="lead">Consulte la disponibilidad en tiempo real y solicite su cupo.</p>
     <div class="legend">
       <!-- Leyenda de estados de sala -->
       <span><span class="dot" style="background:var(--cip-green)"></span>Libre</span>
       <span><span class="dot" style="background:var(--cip-orange)"></span>Reservado parcial</span>
-      <span><span class="dot" style="background:var(--cip-red)"></span>Reservado completo</span>
+      <span><span class="dot" style="background:var(--gob-rojo)"></span>Reservado completo</span>
     </div>
   </div>
 </section>
@@ -60,7 +61,7 @@
 <section class="agenda">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow" style="color:var(--lavender)">Salas y Espacios</span>
+      <span class="eyebrow" style="color:var(--cip-navy)">Salas y Espacios</span>
       <h2>Consulte disponibilidad y solicite reserva</h2>
       <p>Seleccione una sala abajo para ver horarios disponibles.</p>
       <div class="estado-fila">
@@ -629,9 +630,9 @@
       avisoEl = document.createElement('p');
       avisoEl.textContent = MSG_SIN_DATOS;
       avisoEl.style.fontSize = '.82rem';
-      avisoEl.style.color = '#856404';
-      avisoEl.style.background = '#fff3cd';
-      avisoEl.style.border = '1px solid #ffc107';
+      avisoEl.style.color = '#006978';
+      avisoEl.style.background = 'rgba(0,184,212,.18)';
+      avisoEl.style.border = '1px solid #00B8D4';
       avisoEl.style.borderRadius = '6px';
       avisoEl.style.padding = '6px 10px';
       avisoEl.style.margin = '8px 0 0';
@@ -900,5 +901,8 @@
     setTimeout(function () { requestAnimationFrame(frame); }, 120);
   })();
 </script>
+
+<script src="js/contador.js"></script>
+<script src="js/empresas.js"></script>
 </body>
 </html>
