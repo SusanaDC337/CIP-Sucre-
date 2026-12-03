@@ -46,10 +46,21 @@ Nunca commitear `.env`: ya está en `.gitignore`.
 El archivo `config.local.js` contiene las firmas: **está en `.gitignore` y no se
 despliega**. Nunca lo subas al repositorio.
 
+## Demo en GitHub Pages (sin backend)
+
+`config.pages.js` contiene las URLs firmadas y se carga después de `config.js`
+en `index.html` y `reserva.html`. Permite que la demo de GitHub Pages funcione
+sin las funciones `/api`.
+
+**Advertencia:** ese archivo es público. Cualquiera puede leer las firmas y
+llamar directamente a los flujos de Power Automate. Usarlo solo para demos y
+rotar las firmas al terminar.
+
 ## Deploy
 
-El sitio necesita un host que ejecute las funciones de `api/`. **GitHub Pages
-no sirve**: solo entrega archivos estáticos, y `/api/*` devolvería 404.
+El sitio necesita un host que ejecute las funciones de `api/` para producción.
+**GitHub Pages no ejecuta `/api`**: solo sirve la demo estática usando
+`config.pages.js`, y `/api/*` devolvería 404.
 
 Con Vercel alcanza con importar el repositorio: sirve los `.html` como
 estáticos y publica `api/*.js` como funciones Node automáticamente.
